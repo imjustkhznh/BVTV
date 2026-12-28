@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" role="img" aria-label="Kali Bo Sữa MK-Fruit 0-0-50+Bo">
+  <defs>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E5ECE8"/>
+      <stop offset="22%" stop-color="#FFFFFF"/>
+      <stop offset="74%" stop-color="#F2F6F4"/>
+      <stop offset="100%" stop-color="#CFDCD6"/>
+    </linearGradient>
+    <linearGradient id="foil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14452F"/>
+      <stop offset="55%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#14452F"/>
+    </linearGradient>
+    <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="40%" stop-color="#D97706" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="480" fill="#F8F9F7"/>
+  <rect x="16" y="16" width="448" height="448" fill="none" stroke="#DCE3DE" stroke-width="1"/>
+  <ellipse cx="240" cy="450" rx="122" ry="12" fill="#14452F" fill-opacity="0.1"/>
+  
+      <rect x="108" y="76" width="166" height="368" rx="8" fill="#14452F" stroke="#0E3323" stroke-opacity="0.25" stroke-width="2"/>
+      <path d="M274 76 L300 94 V430 L274 444 Z" fill="#D97706"/>
+      <rect x="122" y="102" width="138" height="314" rx="6" fill="#FFFFFF"/>
+      <rect x="122" y="102" width="138" height="44" rx="6" fill="#14452F"/>
+      <text x="191" y="129" text-anchor="middle" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="13" font-weight="700" fill="#FDE68A" letter-spacing="0.8">MKPC PREMIUM</text>
+      <text x="191" y="182" text-anchor="middle" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="22" font-weight="800" fill="#14452F">KALI BO</text>
+      <text x="191" y="208" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#14452F">K2O 50% + Bo</text>
+      <circle cx="191" cy="272" r="42" fill="#EBF2EE"/>
+      <path d="M191 242 C205 258 212 271 212 281 C212 293 202.5 302 191 302 C179.5 302 170 293 170 281 C170 271 177 258 191 242 Z" fill="#14452F"/>
+      <text x="191" y="346" text-anchor="middle" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="15" font-weight="700" fill="#14452F">500 ml</text>
+      <text x="191" y="366" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#475569">PB-VN-3095/MKPC</text>
+      <rect x="122" y="398" width="138" height="18" rx="2" fill="#16A34A"/>
+      <rect x="282" y="160" width="46" height="24" rx="4" fill="url(#capGrad)"/>
+      <path d="M254 218 C254 196 270 188 286 188 H326 C342 188 358 196 358 218 V430 C358 440 350 446 340 446 H272 C262 446 254 440 254 430 Z" fill="url(#bodyGrad)" stroke="#CBD5E1" stroke-width="2"/>
+      <rect x="262" y="236" width="88" height="182" rx="6" fill="#FFFFFF" stroke="#DCE3DE"/>
+      <rect x="262" y="236" width="88" height="26" rx="6" fill="#14452F"/>
+      <text x="306" y="294" text-anchor="middle" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="14" font-weight="800" fill="#14452F">KALI BO</text>
+      <rect x="272" y="308" width="68" height="24" rx="4" fill="#D97706"/>
+      <text x="306" y="325" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#FFFFFF">500 ml</text>
+      <rect x="262" y="402" width="88" height="16" rx="2" fill="#16A34A"/>
+    
+</svg>

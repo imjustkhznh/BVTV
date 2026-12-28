@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minh Khai BVTV — Giải pháp Bảo vệ Thực vật & Vật tư Nông nghiệp</title>
+    <meta
+      name="description"
+      content="Công ty Cổ phần Thương mại Bảo Vệ Thực Vật Minh Khai (baovethucvatminhkhai.com) — Phân phối thuốc trừ sâu, trừ bệnh, trừ cỏ và phân bón lá chính hãng."
+    />
+
+    <!-- Type system: Be Vietnam Pro for Vietnamese UI, JetBrains Mono for product specifications -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                deep: '#173C31',
+                jade: '#547A68',
+                jadeDark: '#345C49',
+                gold: '#C2A66A',
+                mist: '#F4F6F4',
+              },
+            },
+            fontFamily: {
+              display: ['Be Vietnam Pro', 'system-ui', 'sans-serif'],
+              sans: ['Be Vietnam Pro', 'system-ui', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body class="min-h-screen flex flex-col bg-white text-[#10241C] antialiased">
+    <!-- Skip to main content link -->
+    <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
+
+    <!-- Live region for screen-reader announcements -->
+    <div id="mk-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Header mount -->
+    <div id="mk-header-root"></div>
+
+    <!-- Main SPA content mount -->
+    <main id="main-content" class="flex-1" tabindex="-1"></main>
+
+    <!-- Footer mount -->
+    <div id="mk-footer-root"></div>
+
+    <!-- Toast notification container -->
+    <div
+      id="mk-toast-container"
+      class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"
+    ></div>
+
+    <!-- Modular Application Scripts -->
+    <script src="./src/utils/helpers.js" defer></script>
+    <script src="./src/data/company.js" defer></script>
+    <script src="./src/data/products.js" defer></script>
+    <script src="./src/components/PackagingSvg.js" defer></script>
+    <script src="./src/components/ProductCard.js" defer></script>
+    <script src="./src/components/Header.js" defer></script>
+    <script src="./src/components/Footer.js" defer></script>
+    <script src="./src/views/HomeView.js" defer></script>
+    <script src="./src/views/CatalogView.js" defer></script>
+    <script src="./src/views/ProductDetailView.js" defer></script>
+    <script src="./src/views/AboutContactView.js" defer></script>
+    <script src="./src/app.js" defer></script>
+  </body>
+</html>

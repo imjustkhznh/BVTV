@@ -1,0 +1,35 @@
+{
+  "name": "minhkhai-bvtv-ecommerce",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production B2B e-commerce platform for Cong ty CP Thuong mai Bao Ve Thuc Vat Minh Khai (baovethucvatminhkhai.com)",
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "build": "node scripts/build.js",
+    "db:migrate": "node scripts/db-cli.js migrate",
+    "db:seed": "node scripts/db-cli.js seed",
+    "db:reset": "node scripts/db-cli.js reset",
+    "db:backup": "node scripts/backup-db.js",
+    "db:restore": "node scripts/restore-db.js",
+    "assets:generate": "node scripts/generate-packshots.js",
+    "test": "node tests/verify.js"
+  },
+  "dependencies": {
+    "compression": "^1.8.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "lucide": "^0.475.0",
+    "multer": "^2.0.2",
+    "mysql2": "^3.14.0",
+    "zod": "^3.24.2"
+  }
+}

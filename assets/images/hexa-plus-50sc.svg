@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" role="img" aria-label="Hexa-Plus 50SC">
+  <defs>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E5ECE8"/>
+      <stop offset="22%" stop-color="#FFFFFF"/>
+      <stop offset="74%" stop-color="#F2F6F4"/>
+      <stop offset="100%" stop-color="#CFDCD6"/>
+    </linearGradient>
+    <linearGradient id="foil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14452F"/>
+      <stop offset="55%" stop-color="#2F6F4E"/>
+      <stop offset="100%" stop-color="#14452F"/>
+    </linearGradient>
+    <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="40%" stop-color="#D97706" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="480" fill="#F8F9F7"/>
+  <rect x="16" y="16" width="448" height="448" fill="none" stroke="#DCE3DE" stroke-width="1"/>
+  <ellipse cx="240" cy="450" rx="122" ry="12" fill="#14452F" fill-opacity="0.1"/>
+  
+      <rect x="172" y="42" width="76" height="34" rx="6" fill="url(#capGrad)" stroke="#0E3323" stroke-opacity="0.22" stroke-width="1.5"/>
+      <line x1="186" y1="47" x2="186" y2="71" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="3"/>
+      <line x1="202" y1="47" x2="202" y2="71" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="3"/>
+      <line x1="218" y1="47" x2="218" y2="71" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="3"/>
+      <line x1="234" y1="47" x2="234" y2="71" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="3"/>
+      <rect x="180" y="76" width="60" height="18" fill="#CBD5E1"/>
+      <path d="M122 126 C122 102 142 94 166 94 H304 C332 94 354 110 354 138 V418 C354 436 340 448 322 448 H152 C134 448 122 436 122 418 Z" fill="url(#bodyGrad)" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="2"/>
+      <path d="M300 132 C318 132 328 142 328 160 V242 C328 260 318 270 300 270 C288 270 282 260 282 242 V160 C282 142 288 132 300 132 Z" fill="#F8F9F7" stroke="#CBD5E1" stroke-width="2"/>
+      <rect x="134" y="148" width="136" height="270" rx="8" fill="#FFFFFF" stroke="#DCE3DE" stroke-width="1.5"/>
+      <rect x="134" y="148" width="136" height="44" rx="8" fill="#14452F"/>
+      <text x="202" y="176" text-anchor="middle" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" letter-spacing="1">MKPC CORP</text>
+      <text x="202" y="216" text-anchor="middle" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#2F6F4E">THUỐC TRỪ BỆNH</text>
+      <text x="202" y="254" text-anchor="middle" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="19" font-weight="800" fill="#14452F">HEXA 50SC</text>
+      <rect x="150" y="268" width="104" height="28" rx="4" fill="#D97706"/>
+      <text x="202" y="287" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#FFFFFF">50SC</text>
+      <line x1="150" y1="316" x2="254" y2="316" stroke="#DCE3DE"/>
+      <text x="202" y="340" text-anchor="middle" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="11" font-weight="600" fill="#475569">Hexaconazole 50 g/</text>
+      <text x="202" y="372" text-anchor="middle" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="19" font-weight="800" fill="#14452F">1 Lít</text>
+      <text x="202" y="390" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#475569">1754/CNĐKT-BVTV</text>
+      <rect x="134" y="402" width="136" height="16" rx="2" fill="#2563EB"/>
+    
+</svg>

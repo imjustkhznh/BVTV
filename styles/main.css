@@ -1,0 +1,333 @@
+/* ==========================================================================
+   Minh Khai BVTV — Design Tokens, Editorial Typography & A11y Utilities
+   ========================================================================== */
+
+:root {
+  --mk-bg-primary: #ffffff;
+  --mk-bg-soft: #f4f6f4;
+  --mk-brand-deep: #173c31;
+  --mk-brand-jade: #547a68;
+  --mk-brand-jade-text: #345c49;
+  --mk-brand-gold: #c2a66a;
+  --mk-brand-gold-hover: #ad9258;
+  --mk-ink-primary: #17211d;
+  --mk-ink-muted: #58645e;
+  --mk-border: #d8dfda;
+  --mk-radius-control: 3px;
+  --mk-radius-panel: 4px;
+  --mk-shadow-flat: 0 1px 2px rgb(23 60 49 / 5%);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--mk-ink-primary);
+  background-color: var(--mk-bg-primary);
+}
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+.font-display-serif {
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* B2B agrochemical hero surface — crisp light base with subtle technical grid */
+.bg-contour-light {
+  background: var(--mk-bg-primary);
+}
+
+/* Studio packaging pedestal backdrop */
+.bg-packaging-studio {
+  background: var(--mk-bg-soft);
+}
+
+/* Refined elevation without generic dark drop shadows */
+.card-elevation {
+  box-shadow: none;
+}
+
+.card-elevation-hover:hover {
+  box-shadow: var(--mk-shadow-flat);
+}
+
+/* Flat, restrained visual language across the existing utility-based views. */
+body {
+  color: var(--mk-ink-primary);
+  background: var(--mk-bg-primary);
+}
+
+main h1,
+main h2,
+main h3 {
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+main section {
+  border-color: var(--mk-border);
+}
+
+main [class~="rounded-3xl"],
+main [class~="rounded-2xl"],
+main [class~="rounded-xl"],
+main [class~="rounded-lg"],
+main [class~="rounded-md"],
+main [class~="rounded"] {
+  border-radius: var(--mk-radius-panel) !important;
+}
+
+main [class~="rounded-full"]:not([class~="size-2"]):not([class~="size-1.5"]),
+header [class~="rounded-full"]:not([class~="size-2"]):not([class~="size-1.5"]),
+footer [class~="rounded-full"]:not([class~="size-2"]):not([class~="size-1.5"]) {
+  border-radius: var(--mk-radius-control) !important;
+}
+
+header [class~="rounded-2xl"],
+header [class~="rounded-xl"],
+header [class~="rounded-lg"],
+header [class~="rounded-md"],
+footer [class~="rounded-2xl"],
+footer [class~="rounded-xl"],
+footer [class~="rounded-lg"],
+footer [class~="rounded-md"] {
+  border-radius: var(--mk-radius-control) !important;
+}
+
+main [class~="bg-[#F6F8F7]"],
+main [class~="bg-[#F6F8F7]/65"] {
+  background-color: var(--mk-bg-soft) !important;
+}
+
+main [class~="text-[#0F3D2E]"],
+header [class~="text-[#0F3D2E]"] {
+  color: var(--mk-brand-deep) !important;
+}
+
+main [class~="text-[#10241C]"],
+header [class~="text-[#10241C]"] {
+  color: var(--mk-ink-primary) !important;
+}
+
+main [class~="text-[#475A52]"],
+header [class~="text-[#475A52]"] {
+  color: var(--mk-ink-muted) !important;
+}
+
+main [class~="text-[#0A6E61]"],
+main [class~="text-[#0E8F7E]"],
+header [class~="text-[#0A6E61]"],
+header [class~="text-[#0E8F7E]"] {
+  color: var(--mk-brand-jade-text) !important;
+}
+
+main [class~="bg-[#0F3D2E]"],
+header [class~="bg-[#0F3D2E]"],
+footer,
+footer [class~="bg-[#0F3D2E]"] {
+  background-color: var(--mk-brand-deep) !important;
+}
+
+main [class~="bg-[#0E8F7E]"],
+header [class~="bg-[#0E8F7E]"] {
+  background-color: var(--mk-brand-jade) !important;
+}
+
+main [class~="bg-[#E3A92F]"],
+header [class~="bg-[#E3A92F]"],
+footer [class~="bg-[#E3A92F]"] {
+  background-color: var(--mk-brand-gold) !important;
+}
+
+main [class~="text-[#E3A92F]"] {
+  color: #806a3d !important;
+}
+
+main [class~="hover:bg-[#CF9620]"]:hover,
+header [class~="hover:bg-[#CF9620]"]:hover,
+footer [class~="hover:bg-[#CF9620]"]:hover {
+  background-color: var(--mk-brand-gold-hover) !important;
+}
+
+main [class~="hover:bg-[#0A6E61]"]:hover,
+main [class~="hover:bg-[#14523E]"]:hover,
+header [class~="hover:bg-[#0A6E61]"]:hover,
+header [class~="hover:bg-[#14523E]"]:hover {
+  background-color: var(--mk-brand-deep) !important;
+}
+
+main [class~="border-[#DCE4E0]"],
+main [class~="border-[#DCE4E0]/70"],
+header [class~="border-[#DCE4E0]"] {
+  border-color: var(--mk-border) !important;
+}
+
+header.sticky {
+  backdrop-filter: none;
+  background-color: rgb(255 255 255 / 98%);
+}
+
+footer [class~="bg-white/10"] {
+  background-color: rgb(255 255 255 / 5%) !important;
+}
+
+main [class~="hover:border-[#0E8F7E]"]:hover,
+main [class~="hover:border-[#0F3D2E]"]:hover {
+  border-color: var(--mk-brand-jade) !important;
+}
+
+main article,
+main article > a,
+main form,
+main input,
+main select,
+main textarea,
+main button {
+  border-radius: var(--mk-radius-control);
+}
+
+main button,
+main a,
+main input,
+main select,
+main textarea {
+  transition-duration: 150ms;
+}
+
+main [class~="hover:-translate-y-0.5"]:hover,
+main [class~="group-hover:scale-[1.03]"]:hover,
+main [class~="group-hover:scale-[1.02]"]:hover,
+main [class~="active:scale-[0.98]"]:active {
+  transform: none !important;
+}
+
+main [class~="hover:shadow-md"]:hover,
+main [class~="hover:shadow-sm"]:hover {
+  box-shadow: var(--mk-shadow-flat) !important;
+}
+
+/* Skip to main content link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 60;
+  background: var(--mk-brand-deep);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  border-radius: 0 0 0.5rem 0;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+  outline: 2px solid var(--mk-brand-gold);
+  outline-offset: 2px;
+}
+
+/* Restrained fallback and native SPA page transition */
+@keyframes mkViewEnter {
+  from {
+    opacity: 0.94;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.view-enter {
+  view-transition-name: mk-page-content;
+  animation: mkViewEnter 140ms ease-out;
+}
+
+::view-transition-old(mk-page-content),
+::view-transition-new(mk-page-content) {
+  animation-duration: 180ms;
+  animation-timing-function: ease-out;
+}
+
+::view-transition-old(mk-page-content) {
+  animation-name: mkPageFadeOut;
+}
+
+::view-transition-new(mk-page-content) {
+  animation-name: mkPageFadeIn;
+}
+
+@keyframes mkPageFadeOut {
+  to { opacity: 0; }
+}
+
+@keyframes mkPageFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Custom scrollbar for horizontal tables */
+.mk-table-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.mk-table-scroll::-webkit-scrollbar-track {
+  background: #edf2ef;
+  border-radius: 9999px;
+}
+
+.mk-table-scroll::-webkit-scrollbar-thumb {
+  background: #b8c7c0;
+  border-radius: 9999px;
+}
+
+.mk-table-scroll::-webkit-scrollbar-thumb:hover {
+  background: #0e8f7e;
+}
+
+/* Touch optimization */
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .view-enter {
+    animation: none;
+  }
+
+  ::view-transition-old(mk-page-content),
+  ::view-transition-new(mk-page-content) {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

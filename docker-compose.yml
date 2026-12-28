@@ -1,0 +1,29 @@
+# Chạy MySQL 8.0 cho môi trường production / kiểm thử địa phương
+# Khởi động: docker compose up -d
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: minhkhai-mysql
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=+07:00
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-RootStrong@2026!}
+      MYSQL_DATABASE: ${DB_NAME:-minhkhai_bvtv}
+      MYSQL_USER: ${DB_USER:-minhkhai_app}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-MinhKhaiDb@2026!}
+    ports:
+      - "127.0.0.1:${DB_PORT:-3306}:3306"
+    volumes:
+      - minhkhai_mysql_data:/var/lib/mysql
+      - ./db/mysql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  minhkhai_mysql_data:

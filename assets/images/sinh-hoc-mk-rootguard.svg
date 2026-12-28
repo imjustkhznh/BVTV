@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" role="img" aria-label="Sinh Học MK-RootGuard (Trichoderma+)">
+  <defs>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E5ECE8"/>
+      <stop offset="22%" stop-color="#FFFFFF"/>
+      <stop offset="74%" stop-color="#F2F6F4"/>
+      <stop offset="100%" stop-color="#CFDCD6"/>
+    </linearGradient>
+    <linearGradient id="foil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15803D"/>
+      <stop offset="55%" stop-color="#14452F"/>
+      <stop offset="100%" stop-color="#15803D"/>
+    </linearGradient>
+    <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="40%" stop-color="#D97706" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="480" fill="#F8F9F7"/>
+  <rect x="16" y="16" width="448" height="448" fill="none" stroke="#DCE3DE" stroke-width="1"/>
+  <ellipse cx="240" cy="450" rx="122" ry="12" fill="#14452F" fill-opacity="0.1"/>
+  
+      <rect x="112" y="54" width="256" height="390" rx="14" fill="url(#foil)" stroke="#0E3323" stroke-opacity="0.2" stroke-width="2"/>
+      <line x1="112" y1="80" x2="368" y2="80" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="2" stroke-dasharray="8 6"/>
+      <path d="M112 72 L124 80 L112 88 Z M368 72 L356 80 L368 88 Z" fill="#FFFFFF" fill-opacity="0.75"/>
+      <path d="M118 96 L250 96 L154 432 L118 432 Z" fill="#FFFFFF" fill-opacity="0.08"/>
+      <rect x="132" y="106" width="216" height="310" rx="10" fill="#FFFFFF"/>
+      <path d="M132 116 C132 110 136 106 142 106 H338 C344 106 348 110 348 116 V154 H132 Z" fill="#15803D"/>
+      <circle cx="164" cy="130" r="13" fill="#D97706"/>
+      <path d="M158 133 C161 124 168 124 170 131 C165 135 161 135 158 133 Z" fill="#14452F"/>
+      <text x="188" y="135" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" letter-spacing="1.2">MKPC · MINH KHAI</text>
+      <rect x="154" y="170" width="172" height="28" rx="4" fill="#F8F9F7" stroke="#DCE3DE"/>
+      <text x="240" y="189" text-anchor="middle" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" font-weight="700" fill="#15803D">PHÂN BÓN LÁ & SINH HỌC</text>
+      <text x="240" y="242" text-anchor="middle" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="29" font-weight="800" fill="#14452F">ROOTGUARD</text>
+      <rect x="174" y="256" width="132" height="32" rx="4" fill="#D97706"/>
+      <text x="240" y="278" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="17" font-weight="700" fill="#FFFFFF">10^8 CFU/g</text>
+      <text x="240" y="315" text-anchor="middle" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" fill="#475569">Hoạt chất chính</text>
+      <text x="240" y="335" text-anchor="middle" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E293B">Trichoderma spp. 1×10^8 CF</text>
+      <line x1="164" y1="354" x2="316" y2="354" stroke="#DCE3DE"/>
+      <text x="240" y="378" text-anchor="middle" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="16" font-weight="700" fill="#14452F">KLT: 1 kg</text>
+      <text x="240" y="395" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#475569">VS-VN-4120/MKPC</text>
+      <path d="M132 404 H348 V408 C348 413 344 416 338 416 H142 C136 416 132 413 132 408 Z" fill="#16A34A"/>
+    
+</svg>

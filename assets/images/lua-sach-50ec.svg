@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" role="img" aria-label="Lúa Sạch 50EC">
+  <defs>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E5ECE8"/>
+      <stop offset="22%" stop-color="#FFFFFF"/>
+      <stop offset="74%" stop-color="#F2F6F4"/>
+      <stop offset="100%" stop-color="#CFDCD6"/>
+    </linearGradient>
+    <linearGradient id="foil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#CA8A04"/>
+      <stop offset="55%" stop-color="#14452F"/>
+      <stop offset="100%" stop-color="#CA8A04"/>
+    </linearGradient>
+    <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14452F"/>
+      <stop offset="40%" stop-color="#14452F" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#14452F"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="480" fill="#F8F9F7"/>
+  <rect x="16" y="16" width="448" height="448" fill="none" stroke="#DCE3DE" stroke-width="1"/>
+  <ellipse cx="240" cy="450" rx="122" ry="12" fill="#14452F" fill-opacity="0.1"/>
+  
+      <rect x="186" y="40" width="108" height="44" rx="8" fill="url(#capGrad)" stroke="#0E3323" stroke-opacity="0.22" stroke-width="1.5"/>
+      <line x1="204" y1="46" x2="204" y2="78" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="3"/>
+      <line x1="222" y1="46" x2="222" y2="78" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="3"/>
+      <line x1="240" y1="46" x2="240" y2="78" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="3"/>
+      <line x1="258" y1="46" x2="258" y2="78" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="3"/>
+      <line x1="276" y1="46" x2="276" y2="78" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="3"/>
+      <rect x="194" y="84" width="92" height="22" fill="#CBD5E1"/>
+      <path d="M136 154 C136 120 166 106 194 106 H286 C314 106 344 120 344 154 V420 C344 436 332 448 316 448 H164 C148 448 136 436 136 420 Z" fill="url(#bodyGrad)" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="2"/>
+      <rect x="146" y="166" width="188" height="252" rx="8" fill="#FFFFFF" stroke="#DCE3DE" stroke-width="1.5"/>
+      <rect x="146" y="166" width="188" height="48" rx="8" fill="#CA8A04"/>
+      <circle cx="174" cy="190" r="11" fill="#D97706"/>
+      <path d="M169 192 C172 184 178 184 180 191 C176 194 172 194 169 192 Z" fill="#14452F"/>
+      <text x="194" y="195" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" letter-spacing="0.8">MKPC · BVTV</text>
+      <rect x="166" y="226" width="148" height="26" rx="4" fill="#F8F9F7" stroke="#DCE3DE"/>
+      <text x="240" y="244" text-anchor="middle" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#CA8A04">THUỐC TRỪ CỎ</text>
+      <text x="240" y="286" text-anchor="middle" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="27" font-weight="800" fill="#14452F">LÚA SẠCH</text>
+      <rect x="176" y="300" width="128" height="32" rx="4" fill="#D97706"/>
+      <text x="240" y="322" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#FFFFFF">50EC</text>
+      <text x="240" y="356" text-anchor="middle" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#475569">Pretilachlor 300 g/L</text>
+      <text x="240" y="380" text-anchor="middle" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="15" font-weight="800" fill="#14452F">Thể tích: 450 ml</text>
+      <text x="240" y="396" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#475569">1522/CNĐKT-BVTV</text>
+      <rect x="146" y="402" width="188" height="16" rx="2" fill="#2563EB"/>
+    
+</svg>

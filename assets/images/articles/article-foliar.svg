@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Phục hồi rễ Trichoderma">
+  <rect width="800" height="450" fill="#14452F"/>
+  <rect x="0" y="0" width="800" height="8" fill="#15803D"/>
+  <g opacity="0.08" stroke="#FFFFFF" stroke-width="1">
+    <line x1="0" y1="90" x2="800" y2="90"/>
+    <line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="270" x2="800" y2="270"/>
+    <line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="160" y1="0" x2="160" y2="450"/>
+    <line x1="320" y1="0" x2="320" y2="450"/>
+    <line x1="480" y1="0" x2="480" y2="450"/>
+  </g>
+  
+      <path d="M620 120 C670 185 692 225 692 262 C692 302 660 332 620 332 C580 332 548 302 548 262 C548 225 570 185 620 120 Z" fill="#FFFFFF" fill-opacity="0.9"/>
+      <path d="M620 198 C646 232 656 254 656 270 C656 290 640 306 620 306 C600 306 584 290 584 270 C584 254 594 232 620 198 Z" fill="#D97706"/>
+    
+  <rect x="52" y="108" width="128" height="28" rx="3" fill="#15803D"/>
+  <text x="116" y="127" text-anchor="middle" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">MINH KHAI BVTV</text>
+  <text x="52" y="188" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">Phục hồi rễ Trichoderma</text>
+  <text x="52" y="232" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="19" font-weight="500" fill="#E2E8F0">Kết hợp Humic cải tạo đất sau thu hoạch</text>
+  <line x1="52" y1="316" x2="412" y2="316" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.5"/>
+  <text x="52" y="352" font-family="JetBrains Mono, monospace" font-size="13" fill="#CBD5E1">baovethucvatminhkhai.com · Cẩm nang kỹ thuật</text>
+</svg>
