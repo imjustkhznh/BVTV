@@ -1,35 +1,43 @@
-# Minh Khai BVTV — Web Demo (baovethucvatminhkhai.com)
+# Bảo Vệ Thực Vật Minh Khai
 
-Bản web demo Light Mode cho **Công ty Cổ phần Thương mại Bảo Vệ Thực Vật Minh Khai** (`MKPC.,CORP`).
+Website thương mại điện tử Node.js/Express cho baovethucvatminhkhai.com. Storefront và quản trị dùng EJS SSR; JSON API hiện hữu tiếp tục phục vụ tương tác phía trình duyệt.
 
-## Cấu trúc thư mục
+## Kiến trúc
 
 ```text
-E:\minhkhai\
-├── index.html                    # Entry HTML, cấu hình Tailwind CSS CDN, Google Fonts & Lucide Icons
-├── styles\
-│   └── main.css                  # Design tokens, họa tiết nền sáng, accessibility & reduced-motion
-└── src\
-    ├── app.js                    # Bộ điều phối SPA (Hash Router & vòng đời 4 màn hình)
-    ├── utils\
-    │   └── helpers.js            # Thoát HTML, chuẩn hóa tìm kiếm tiếng Việt không dấu, toast, aria-live
-    ├── data\
-    │   ├── company.js            # Thông tin pháp lý (MST 0102850285), Hotline, Zalo, kho vận, đối tác
-    │   └── products.js           # 12 sản phẩm mẫu (thuốc trừ sâu, trừ bệnh, trừ cỏ, phân bón lá)
-    ├── components\
-    │   ├── PackagingSvg.js       # Trình dựng SVG bao bì/nhãn sản phẩm theo 4 quy cách chuẩn BVTV
-    │   ├── ProductCard.js        # Card sản phẩm tái sử dụng
-    │   ├── Header.js             # Header sticky + Menu di động
-    │   └── Footer.js             # Footer thương hiệu (#0F3D2E)
-    └── views\
-        ├── HomeView.js           # Màn hình 1: Trang chủ
-        ├── CatalogView.js        # Màn hình 2: Danh mục sản phẩm (lọc JS thật + đồng bộ URL)
-        ├── ProductDetailView.js  # Màn hình 3: Chi tiết sản phẩm (bảng liều lượng, máy tính pha bình, ghi chú)
-        └── AboutContactView.js   # Màn hình 4: Giới thiệu, đối tác & Form đăng ký đại lý
+server/
+├── controllers/       # Điều phối trang SSR và nghiệp vụ theo request
+├── db/                # Adapter SQLite/MySQL, schema và seed
+├── middleware/        # Xác thực, RBAC, giới hạn request, xử lý lỗi
+├── models/            # Product, Category, Crop, Pest, Inventory, Order, QuoteRequest, User
+├── routes/            # webRoutes, adminRoutes và JSON API
+└── views/             # EJS layouts, partials và trang SSR
+
+public/                # CSS/JS phía trình duyệt
+assets/images/         # Ảnh sản phẩm và ảnh dự phòng
+db/mysql/              # Schema/migration MySQL tương thích
 ```
 
-## Hướng mở rộng & Nối Backend
+`server/db/index.js` cung cấp cùng giao diện query có tham số cho SQLite và MySQL. SQLite dùng `node:sqlite`; MySQL dùng `mysql2`. Giá lưu theo đơn vị VND nguyên, tồn kho nằm trên từng quy cách (`product_variants.stock_qty`).
 
-1. **Thay dữ liệu tĩnh bằng API**: Chuyển `window.MK.PRODUCTS` trong `src/data/products.js` sang hàm `fetch('/api/products')` trong `src/app.js` trước khi gọi `renderRoute()`.
-2. **Form đăng ký đại lý**: Gắn endpoint `POST /api/dealers/register` trong sự kiện submit của `src/views/AboutContactView.js`.
-3. **Xem nhanh tại chỗ**: Mở trực tiếp [index.html](./index.html) trên trình duyệt hoặc chạy qua bất kỳ máy chủ tĩnh nào (VS Code Live Server, Nginx, Vercel, Netlify).
+## Chạy local
+
+Node.js 22 trở lên:
+
+```powershell
+npm.cmd install
+npm.cmd run dev
+```
+
+Đặt `DB_CLIENT=sqlite` và `SQLITE_PATH=./data/minhkhai.sqlite` trong cấu hình local để chạy không cần database server. Ảnh cục bộ được phục vụ từ `./assets/images/`.
+
+## Dữ liệu và kiểm thử
+
+- Migration dùng `CREATE TABLE/INDEX IF NOT EXISTS` và bảng `schema_migrations`; schema SQLite và MySQL duy trì cùng tên bảng/cột.
+- Seed chỉ chạy khi database chưa có dữ liệu catalog, đơn hàng, báo giá hoặc tài khoản; nếu phát hiện bản ghi thì dừng mà không cập nhật/xóa dữ liệu.
+- Không chạy `npm.cmd run db:seed` trên database vận hành. Không dùng lệnh `db:reset` với dữ liệu cần giữ.
+- `npm.cmd test` dùng `data/test-verify.sqlite` riêng, kiểm tra SSR, 14 sản phẩm/31 quy cách, lọc 3 bước, đơn hàng, báo giá, RBAC và thao tác ẩn dữ liệu.
+
+## Lưu ý nội dung BVTV
+
+Giá VND và bảng liều dùng trên trang chi tiết/checkout được ghi rõ là **tạm tính, tham khảo và chưa xác minh nhãn chính thức**. Nội dung không thay thế nhãn thuốc đã đăng ký hoặc hướng dẫn của cán bộ chuyên môn.

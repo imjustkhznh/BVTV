@@ -13,6 +13,29 @@ async function seedDatabase({ silent = false } = {}) {
 
   await db.migrate();
 
+  const existingData = await db.queryOne(
+    `SELECT
+      (SELECT COUNT(*) FROM categories) +
+      (SELECT COUNT(*) FROM crops) +
+      (SELECT COUNT(*) FROM pests) +
+      (SELECT COUNT(*) FROM products) +
+      (SELECT COUNT(*) FROM product_variants) +
+      (SELECT COUNT(*) FROM product_crops) +
+      (SELECT COUNT(*) FROM product_pests) +
+      (SELECT COUNT(*) FROM dosage_guides) +
+      (SELECT COUNT(*) FROM articles) +
+      (SELECT COUNT(*) FROM orders) +
+      (SELECT COUNT(*) FROM order_items) +
+      (SELECT COUNT(*) FROM wholesale_quotes) +
+      (SELECT COUNT(*) FROM users) +
+      (SELECT COUNT(*) FROM sessions) +
+      (SELECT COUNT(*) FROM audit_logs) AS row_count`
+  );
+  if (Number(existingData.row_count) > 0) {
+    log('Seed skipped: database contains existing records; no data was changed.');
+    return;
+  }
+
   // 1. Categories
   const categoryIdBySlug = {};
   for (const cat of CATEGORIES) {

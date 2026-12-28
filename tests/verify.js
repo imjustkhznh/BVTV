@@ -119,6 +119,35 @@ async function runTests() {
     const port = server.address().port;
     const baseUrl = `http://127.0.0.1:${port}`;
 
+    await check('Safe seed preserves existing catalog edits on repeat runs', async () => {
+      const db = getDb();
+      const product = await db.queryOne('SELECT id, name, is_active FROM products WHERE slug = ?', ['miktin-36ec']);
+      const variant = await db.queryOne('SELECT id, price, stock_qty FROM product_variants WHERE product_id = ? ORDER BY id LIMIT 1', [product.id]);
+      const originalVariantCount = await db.queryOne('SELECT COUNT(*) AS total FROM product_variants');
+      const editedName = `${product.name} - Giữ nguyên`;
+      const editedPrice = Number(variant.price) + 1;
+      try {
+        await db.query('UPDATE products SET name = ?, is_active = 0 WHERE id = ?', [editedName, product.id]);
+        await db.query('UPDATE product_variants SET price = ?, stock_qty = stock_qty + 1 WHERE id = ?', [editedPrice, variant.id]);
+        await seedDatabase({ silent: true });
+
+        const preservedProduct = await db.queryOne('SELECT name, is_active FROM products WHERE id = ?', [product.id]);
+        const preservedVariant = await db.queryOne('SELECT price, stock_qty FROM product_variants WHERE id = ?', [variant.id]);
+        const variantCount = await db.queryOne('SELECT COUNT(*) AS total FROM product_variants');
+        assert.strictEqual(preservedProduct.name, editedName);
+        assert.strictEqual(preservedProduct.is_active, 0);
+        assert.strictEqual(Number(preservedVariant.price), editedPrice);
+        assert.strictEqual(Number(variantCount.total), Number(originalVariantCount.total));
+      } finally {
+        await db.query('UPDATE products SET name = ?, is_active = ? WHERE id = ?', [product.name, product.is_active, product.id]);
+        await db.query('UPDATE product_variants SET price = ?, stock_qty = ? WHERE id = ?', [
+          variant.price,
+          variant.stock_qty,
+          variant.id,
+        ]);
+      }
+    });
+
     // 1. Static schema & hygiene verification
     await check('MySQL schema.sql contains all required tables & utf8mb4', async () => {
       const schemaSql = fs.readFileSync(path.join(ROOT, 'db', 'mysql', 'schema.sql'), 'utf8');
@@ -199,11 +228,30 @@ async function runTests() {
       assert.ok(rb.text.includes('Disallow: /admin'));
     });
 
+    await check('Storefront SSR renders all products, 3-step filters and BVTV disclaimers', async () => {
+      const home = await httpRequest(baseUrl, '/');
+      assert.strictEqual((home.text.match(/class="product-card"/g) || []).length, 14);
+
+      const catalog = await httpRequest(baseUrl, '/san-pham');
+      assert.strictEqual((catalog.text.match(/class="product-card"/g) || []).length, 14);
+      assert.ok(catalog.text.includes('filter-crop'));
+      assert.ok(catalog.text.includes('filter-pest'));
+      assert.ok(catalog.text.includes('filter-ingredient'));
+
+      const detail = await httpRequest(baseUrl, '/san-pham/miktin-36ec');
+      assert.ok(detail.text.includes('Tạm tính / Tham khảo (chưa xác minh nhãn chính thức)'));
+      assert.ok(detail.text.includes('Bảng liều dùng tham khảo'));
+
+      const cart = await httpRequest(baseUrl, '/gio-hang');
+      assert.ok(cart.text.includes('Giá VND trên website là tạm tính'));
+    });
+
     // 3. Static asset & image 404 verification
     await check('All product images, article covers, CSS, vendor Lucide & JS assets return HTTP 200', async () => {
       const prodsRes = await httpRequest(baseUrl, '/api/products?limit=100');
       assert.strictEqual(prodsRes.status, 200);
-      assert.ok(prodsRes.json.items.length >= 14, `Expected >= 14 products, got ${prodsRes.json.items.length}`);
+      assert.strictEqual(prodsRes.json.items.length, 14, `Expected 14 products, got ${prodsRes.json.items.length}`);
+      assert.strictEqual(prodsRes.json.items.reduce((sum, product) => sum + product.variants.length, 0), 31);
       const urls = new Set([
         '/assets/images/hero-rice.jpg',
         '/assets/images/fallback-product.svg',
@@ -249,6 +297,13 @@ async function runTests() {
 
       const searchNoAccent = await httpRequest(baseUrl, '/api/products?q=ray%20nau');
       assert.ok(searchNoAccent.json.items.some((p) => p.slug === 'minhkhai-imida-700wg'));
+
+      const ingredient = await httpRequest(
+        baseUrl,
+        `/api/products?ingredient=${encodeURIComponent(searchNoAccent.json.items[0].active_ingredient)}&limit=100`
+      );
+      assert.ok(ingredient.json.items.length > 0);
+      assert.ok(ingredient.json.items.every((p) => p.active_ingredient === searchNoAccent.json.items[0].active_ingredient));
 
       const paged = await httpRequest(baseUrl, '/api/products?page=1&limit=5&sort=price_asc');
       assert.strictEqual(paged.json.items.length, 5);
@@ -442,12 +497,25 @@ async function runTests() {
       assert.strictEqual(updQ.status, 200);
       assert.strictEqual(updQ.json.quote.status, 'quoted');
 
-      // Cleanup test product
+      const hideVariant = await httpRequest(baseUrl, `/api/admin/variants/${createV.json.variant.id}`, {
+        method: 'DELETE',
+        headers: { Cookie: authCookie },
+      });
+      assert.strictEqual(hideVariant.status, 200);
+      const preservedVariant = await getDb().queryOne('SELECT is_active FROM product_variants WHERE id = ?', [
+        createV.json.variant.id,
+      ]);
+      assert.ok(preservedVariant);
+      assert.strictEqual(preservedVariant.is_active, 0);
+
       const delP = await httpRequest(baseUrl, `/api/admin/products/${pid}`, {
         method: 'DELETE',
         headers: { Cookie: authCookie },
       });
       assert.strictEqual(delP.status, 200);
+      const preservedProduct = await getDb().queryOne('SELECT is_active FROM products WHERE id = ?', [pid]);
+      assert.ok(preservedProduct);
+      assert.strictEqual(preservedProduct.is_active, 0);
     });
 
     await check('Upload rejects fake image bytes & accepts valid PNG; Article strips <script> XSS', async () => {

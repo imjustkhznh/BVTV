@@ -1,0 +1,20 @@
+<section class="section section-soft">
+  <div class="container" style="max-width:760px;">
+    <nav class="breadcrumb"><a href="/">Trang chủ</a><span>/</span><span class="current">Báo giá đại lý</span></nav>
+    <h1>Yêu cầu báo giá đại lý / mua số lượng lớn</h1>
+    <p class="text-muted mt-2">Gửi thông tin liên hệ và nhu cầu; bộ phận kinh doanh sẽ xác nhận giá, quy cách và điều kiện giao hàng.</p>
+    <% if (data.sent) { %><div class="callout callout-success mt-4">Đã ghi nhận yêu cầu <strong class="mono"><%= data.sent %></strong>.</div><% } %>
+    <form method="post" action="/bao-gia-si" class="panel mt-4 flex flex-col gap-3">
+      <div class="field"><label for="quote-name">Người liên hệ *</label><input class="input" id="quote-name" name="contact_name" required minlength="2" /></div>
+      <div class="field"><label for="quote-phone">Điện thoại / Zalo *</label><input class="input tabular" id="quote-phone" name="phone" type="tel" required /></div>
+      <div class="field"><label for="quote-email">Email</label><input class="input" id="quote-email" name="email" type="email" /></div>
+      <div class="field"><label for="quote-store">Tên đại lý / cửa hàng</label><input class="input" id="quote-store" name="store_name" /></div>
+      <div class="field"><label for="quote-region">Khu vực phân phối *</label><input class="input" id="quote-region" name="region" required /></div>
+      <div class="field"><label for="quote-product">Sản phẩm cần báo giá</label><select class="select" id="quote-product" name="product_id"><option value="">Chưa chọn</option><% (data.products || []).forEach((product) => { %><option value="<%= product.id %>" <%= data.productId === String(product.id) ? 'selected' : '' %>><%= product.name %></option><% }) %></select></div>
+      <div class="field"><label for="quote-variant">Quy cách quan tâm</label><input class="input" id="quote-variant" name="variant_label" value="<%= data.variantLabel || '' %>" /></div>
+      <div class="field"><label for="quote-qty">Sản lượng dự kiến</label><input class="input" id="quote-qty" name="estimated_qty" /></div>
+      <div class="field"><label for="quote-notes">Sản phẩm / ghi chú</label><textarea class="textarea" id="quote-notes" name="notes" rows="4"></textarea></div>
+      <button class="btn btn-primary" type="submit">Gửi yêu cầu báo giá</button>
+    </form>
+  </div>
+</section>

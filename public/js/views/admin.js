@@ -250,7 +250,7 @@ window.MKApp.views.admin = async function renderAdmin(mainEl) {
                       <div class="flex flex-wrap gap-2">
                         <button type="button" class="btn btn-outline btn-sm" data-edit-prod="${escapeHtml(p.slug)}">Sửa</button>
                         <button type="button" class="btn btn-outline btn-sm" data-manage-var="${escapeHtml(p.slug)}">Quy cách</button>
-                        ${currentUser.role === 'admin' ? `<button type="button" class="btn btn-danger btn-sm" data-del-prod="${p.id}" data-del-name="${escapeHtml(p.name)}">Xóa</button>` : ''}
+                        ${currentUser.role === 'admin' ? `<button type="button" class="btn btn-outline btn-sm" data-hide-prod="${p.id}" data-hide-name="${escapeHtml(p.name)}">Ẩn</button>` : ''}
                       </div>
                     </td>
                   </tr>
@@ -270,12 +270,12 @@ window.MKApp.views.admin = async function renderAdmin(mainEl) {
       panel.querySelectorAll('[data-manage-var]').forEach((b) => {
         b.addEventListener('click', () => openVariantsModal(bySlug.get(b.dataset.manageVar)));
       });
-      panel.querySelectorAll('[data-del-prod]').forEach((b) => {
+      panel.querySelectorAll('[data-hide-prod]').forEach((b) => {
         b.addEventListener('click', async () => {
-          if (!window.confirm(`Xóa sản phẩm "${b.dataset.delName}"?`)) return;
+          if (!window.confirm(`Ẩn sản phẩm "${b.dataset.hideName}"? Dữ liệu và lịch sử đơn hàng sẽ được giữ lại.`)) return;
           try {
-            await MK.api(`/api/admin/products/${b.dataset.delProd}`, { method: 'DELETE' });
-            MK.toast('Đã xóa sản phẩm.');
+            await MK.api(`/api/admin/products/${b.dataset.hideProd}`, { method: 'DELETE' });
+            MK.toast('Đã ẩn sản phẩm; dữ liệu vẫn được giữ lại.');
             loadTab('products');
           } catch (err) {
             MK.toast(err.message, 'error');
@@ -558,7 +558,12 @@ window.MKApp.views.admin = async function renderAdmin(mainEl) {
                     <td>${escapeHtml(v.label)}</td>
                     <td><input type="number" class="input tabular" data-v-price="${v.id}" value="${v.price}" style="min-height:34px;width:130px;" /></td>
                     <td><input type="number" class="input tabular" data-v-stock="${v.id}" value="${v.stock_qty}" style="min-height:34px;width:90px;" /></td>
-                    <td><button type="button" class="btn btn-primary btn-sm" data-save-var="${v.id}">Lưu</button></td>
+                    <td class="flex gap-2">
+                      <button type="button" class="btn btn-primary btn-sm" data-save-var="${v.id}" ${v.is_active ? '' : 'disabled'}>Lưu</button>
+                      ${v.is_active
+                        ? `<button type="button" class="btn btn-outline btn-sm" data-hide-var="${v.id}" data-hide-sku="${escapeHtml(v.sku)}">Ẩn</button>`
+                        : `<button type="button" class="btn btn-outline btn-sm" data-enable-var="${v.id}">Hiện lại</button>`}
+                    </td>
                   </tr>
                 `
                 )
@@ -590,6 +595,34 @@ window.MKApp.views.admin = async function renderAdmin(mainEl) {
             body: { ...v, price, stock_qty },
           });
           MK.toast(`Đã cập nhật ${v.sku}.`);
+          loadTab('products');
+        } catch (err) {
+          MK.toast(err.message, 'error');
+        }
+      });
+    });
+    body.querySelectorAll('[data-hide-var]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        if (!window.confirm(`Ẩn quy cách ${btn.dataset.hideSku}? Tồn kho và lịch sử đơn hàng sẽ được giữ lại.`)) return;
+        try {
+          await MK.api(`/api/admin/variants/${btn.dataset.hideVar}`, { method: 'DELETE' });
+          MK.toast('Đã ẩn quy cách; dữ liệu vẫn được giữ lại.');
+          loadTab('products');
+        } catch (err) {
+          MK.toast(err.message, 'error');
+        }
+      });
+    });
+    body.querySelectorAll('[data-enable-var]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const variant = byId.get(btn.dataset.enableVar);
+        if (!variant) return;
+        try {
+          await MK.api(`/api/admin/variants/${variant.id}`, {
+            method: 'PUT',
+            body: { ...variant, is_active: true },
+          });
+          MK.toast(`Đã mở bán lại ${variant.sku}.`);
           loadTab('products');
         } catch (err) {
           MK.toast(err.message, 'error');

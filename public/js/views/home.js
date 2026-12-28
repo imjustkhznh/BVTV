@@ -7,15 +7,15 @@ window.MKApp.views.home = async function renderHome(mainEl) {
   const MK = window.MKApp;
   const { escapeHtml, safeImage, formatDate } = MK;
 
-  const [filters, featuredRes, articlesRes] = await Promise.all([
+  const [filters, productsRes, articlesRes] = await Promise.all([
     MK.api('/api/filters'),
-    MK.api('/api/products?featured=1&limit=4'),
+    MK.api('/api/products?limit=100'),
     MK.api('/api/articles'),
   ]);
 
   const categories = filters.categories || [];
   const crops = filters.crops || [];
-  const featured = featuredRes.items || [];
+  const products = productsRes.items || [];
   const latestArticles = (articlesRes.items || []).slice(0, 3);
   const co = MK.company || {};
   const totalProducts = categories.reduce((sum, c) => sum + Number(c.product_count || 0), 0);
@@ -127,7 +127,7 @@ window.MKApp.views.home = async function renderHome(mainEl) {
           <a href="/san-pham" class="btn btn-accent btn-sm">Xem toàn bộ danh mục</a>
         </div>
         <div class="grid grid-4 grid-gap-lg" id="mk-home-featured">
-          ${featured.map((p) => MK.renderProductCard(p)).join('')}
+          ${products.map((p) => MK.renderProductCard(p)).join('')}
         </div>
       </div>
     </section>

@@ -8,7 +8,7 @@ const multer = require('multer');
 const config = require('../config/env');
 const { getDb } = require('../db');
 const { requireAuth, requireRole } = require('../middleware/auth');
-const { listProducts, getProductBySlug } = require('../services/catalog');
+const { listProducts, getProductBySlug } = require('../models/Product');
 const { logAudit } = require('../services/audit');
 const { buildCsv } = require('../utils/csv');
 const { slugify, sanitizeImageUrl, sanitizeArticleHtml, nowIsoSql } = require('../utils/text');
@@ -312,15 +312,15 @@ router.delete('/products/:id', requireRole('admin'), async (req, res, next) => {
     const db = getDb();
     const existing = await db.queryOne('SELECT id, name FROM products WHERE id = ?', [id]);
     if (!existing) return res.status(404).json({ error: 'Không tìm thấy sản phẩm.' });
-    await db.query('DELETE FROM products WHERE id = ?', [id]);
+    await db.query('UPDATE products SET is_active = 0, updated_at = ? WHERE id = ?', [nowIsoSql(), id]);
     await logAudit({
       req,
-      action: 'DELETE_PRODUCT',
+      action: 'HIDE_PRODUCT',
       entityType: 'product',
       entityId: String(id),
       details: { name: existing.name },
     });
-    return res.json({ message: 'Đã xóa sản phẩm.' });
+    return res.json({ message: 'Đã ẩn sản phẩm; dữ liệu và lịch sử được giữ nguyên.' });
   } catch (err) {
     return next(err);
   }
@@ -426,15 +426,15 @@ router.delete('/variants/:id', async (req, res, next) => {
     const db = getDb();
     const existing = await db.queryOne('SELECT id, sku FROM product_variants WHERE id = ?', [id]);
     if (!existing) return res.status(404).json({ error: 'Không tìm thấy quy cách.' });
-    await db.query('DELETE FROM product_variants WHERE id = ?', [id]);
+    await db.query('UPDATE product_variants SET is_active = 0, updated_at = ? WHERE id = ?', [nowIsoSql(), id]);
     await logAudit({
       req,
-      action: 'DELETE_VARIANT',
+      action: 'HIDE_VARIANT',
       entityType: 'product_variant',
       entityId: String(id),
       details: { sku: existing.sku },
     });
-    return res.json({ message: 'Đã xóa quy cách sản phẩm.' });
+    return res.json({ message: 'Đã ẩn quy cách; dữ liệu và lịch sử được giữ nguyên.' });
   } catch (err) {
     return next(err);
   }

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= seo.title %></title>
+    <meta name="description" content="<%= seo.description %>" />
+    <meta name="robots" content="<%= seo.robots %>" />
+    <link rel="canonical" href="<%= seo.canonical %>" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:type" content="<%= seo.ogType %>" />
+    <meta property="og:site_name" content="Minh Khai BVTV" />
+    <meta property="og:title" content="<%= seo.title %>" />
+    <meta property="og:description" content="<%= seo.description %>" />
+    <meta property="og:url" content="<%= seo.canonical %>" />
+    <meta property="og:image" content="<%= seo.ogImage %>" />
+    <meta name="theme-color" content="#14452F" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/fallback-product.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/public/css/app.css" />
+    <script type="application/ld+json"><%- JSON.stringify(seo.jsonLd).replace(/</g, '\\u003c') %></script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
+    <div id="mk-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <div id="mk-header-root"><%- include('partials/header', { currentPath }) %></div>
+    <main id="main-content" class="site-main" tabindex="-1"><%- include(page, data) %></main>
+    <div id="mk-compare-bar-root"></div>
+    <div id="mk-footer-root"><%- include('partials/footer', { company }) %></div>
+    <div id="mk-modal-root"></div>
+    <div id="mk-toast-container" class="toast-stack" aria-live="polite"></div>
+    <script src="/public/vendor/lucide.min.js" defer></script>
+    <script src="/public/js/core.js" defer></script>
+    <script src="/public/js/components.js" defer></script>
+    <script src="/public/js/views/home.js" defer></script>
+    <script src="/public/js/views/catalog.js" defer></script>
+    <script src="/public/js/views/product.js" defer></script>
+    <script src="/public/js/views/cart.js" defer></script>
+    <script src="/public/js/views/orders-quotes.js" defer></script>
+    <script src="/public/js/views/articles.js" defer></script>
+    <script src="/public/js/views/about.js" defer></script>
+    <script src="/public/js/views/admin.js" defer></script>
+    <script src="/public/js/app.js" defer></script>
+  </body>
+</html>

@@ -9,6 +9,7 @@ const { loginSchema, changePasswordSchema } = require('../utils/validators');
 const { requireAuth, resolveSession, setSessionCookie, clearSessionCookie } = require('../middleware/auth');
 const { loginLimiter } = require('../middleware/rateLimit');
 const { logAudit, getClientIp } = require('../services/audit');
+const User = require('../models/User');
 
 const router = express.Router();
 
@@ -22,10 +23,7 @@ router.post('/login', loginLimiter, async (req, res, next) => {
   try {
     const parsed = loginSchema.parse(req.body);
     const db = getDb();
-    const user = await db.queryOne(
-      'SELECT * FROM users WHERE (username = ? OR email = ?) AND is_active = 1',
-      [parsed.username, parsed.username]
-    );
+    const user = await User.findActiveByLogin(parsed.username);
     if (!user || !verifyPassword(parsed.password, user.password_hash)) {
       await logAudit({
         req,

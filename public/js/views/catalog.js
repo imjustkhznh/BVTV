@@ -12,10 +12,11 @@ window.MKApp.views.catalog = async function renderCatalog(mainEl, route) {
     crop: params.get('crop') || '',
     pest: params.get('pest') || '',
     category: params.get('category') || '',
+    ingredient: params.get('ingredient') || '',
     q: params.get('q') || '',
     sort: params.get('sort') || 'default',
     page: Math.max(1, Number(params.get('page')) || 1),
-    limit: 8,
+    limit: 100,
   };
 
   mainEl.innerHTML = `
@@ -49,6 +50,10 @@ window.MKApp.views.catalog = async function renderCatalog(mainEl, route) {
             <div class="field">
               <label for="mk-step-category" class="step-label"><span class="step-num">3</span> Chọn nhóm sản phẩm</label>
               <select id="mk-step-category" class="select"></select>
+            </div>
+            <div class="field">
+              <label for="mk-step-ingredient" class="step-label"><span class="step-num">3</span> Chọn hoạt chất</label>
+              <select id="mk-step-ingredient" class="select"></select>
             </div>
           </div>
 
@@ -93,6 +98,7 @@ window.MKApp.views.catalog = async function renderCatalog(mainEl, route) {
     if (state.crop) qs.set('crop', state.crop);
     if (state.pest) qs.set('pest', state.pest);
     if (state.category) qs.set('category', state.category);
+    if (state.ingredient) qs.set('ingredient', state.ingredient);
     if (state.q.trim()) qs.set('q', state.q.trim());
     if (state.sort && state.sort !== 'default') qs.set('sort', state.sort);
     if (state.page > 1) qs.set('page', String(state.page));
@@ -104,11 +110,12 @@ window.MKApp.views.catalog = async function renderCatalog(mainEl, route) {
     const cropSel = document.getElementById('mk-step-crop');
     const pestSel = document.getElementById('mk-step-pest');
     const catSel = document.getElementById('mk-step-category');
+    const ingredientSel = document.getElementById('mk-step-ingredient');
     const gridEl = document.getElementById('mk-cat-grid');
     const totalEl = document.getElementById('mk-cat-total');
     const pageEl = document.getElementById('mk-cat-pagination');
     const chipsEl = document.getElementById('mk-cat-chips');
-    if (!cropSel || !pestSel || !catSel || !gridEl) return;
+    if (!cropSel || !pestSel || !catSel || !ingredientSel || !gridEl) return;
 
     const filterQs = new URLSearchParams();
     if (state.crop) filterQs.set('crop', state.crop);
@@ -116,6 +123,7 @@ window.MKApp.views.catalog = async function renderCatalog(mainEl, route) {
     if (state.category) filterQs.set('category', state.category);
 
     const prodQs = new URLSearchParams(filterQs);
+    if (state.ingredient) prodQs.set('ingredient', state.ingredient);
     if (state.q.trim()) prodQs.set('q', state.q.trim());
     prodQs.set('sort', state.sort);
     prodQs.set('page', String(state.page));
@@ -132,6 +140,11 @@ window.MKApp.views.catalog = async function renderCatalog(mainEl, route) {
         (c) =>
           `<option value="${escapeHtml(c.slug)}" ${state.crop === c.slug ? 'selected' : ''}>${escapeHtml(c.name)} (${c.product_count})</option>`
       )
+      .join('')}`;
+    const ingredients = filterData.active_ingredients || [];
+    if (state.ingredient && !ingredients.includes(state.ingredient)) state.ingredient = '';
+    ingredientSel.innerHTML = `<option value="">Tất cả hoạt chất</option>${ingredients
+      .map((ingredient) => `<option value="${escapeHtml(ingredient)}" ${state.ingredient === ingredient ? 'selected' : ''}>${escapeHtml(ingredient)}</option>`)
       .join('')}`;
 
     // Step 2: Pests (dynamically scoped to selected crop!)
@@ -189,6 +202,9 @@ window.MKApp.views.catalog = async function renderCatalog(mainEl, route) {
       const c = (filterData.categories || []).find((x) => x.slug === state.category);
       chips.push(`<span class="badge badge-neutral">Nhóm: ${escapeHtml(c ? c.name : state.category)}</span>`);
     }
+    if (state.ingredient) {
+      chips.push(`<span class="badge badge-neutral">Hoạt chất: ${escapeHtml(state.ingredient)}</span>`);
+    }
     if (state.q.trim()) {
       chips.push(`<span class="badge badge-neutral">Từ khóa: "${escapeHtml(state.q.trim())}"</span>`);
     }
@@ -208,6 +224,11 @@ window.MKApp.views.catalog = async function renderCatalog(mainEl, route) {
           refreshFiltersAndProducts();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
+        document.getElementById('mk-step-ingredient').addEventListener('change', (e) => {
+          state.ingredient = e.target.value;
+          state.page = 1;
+          refreshFiltersAndProducts();
+        });
       });
     } else {
       pageEl.innerHTML = '';
@@ -221,6 +242,7 @@ window.MKApp.views.catalog = async function renderCatalog(mainEl, route) {
     state.crop = '';
     state.pest = '';
     state.category = '';
+    state.ingredient = '';
     state.q = '';
     state.sort = 'default';
     state.page = 1;

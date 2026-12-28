@@ -4,8 +4,8 @@ const express = require('express');
 const config = require('../config/env');
 const { getDb } = require('../db');
 const { COMPANY } = require('../db/seed-data');
-const { getProductBySlug } = require('../services/catalog');
-const { escapeHtml, escapeXml } = require('../utils/text');
+const { getProductBySlug } = require('../models/Product');
+const { escapeXml } = require('../utils/text');
 
 const router = express.Router();
 
@@ -187,62 +187,4 @@ async function resolvePageSeo(reqPath) {
   return base;
 }
 
-function renderHtmlShell(seo) {
-  const safeJsonLd = JSON.stringify(seo.jsonLd).replace(/</g, '\\u003c');
-  return `<!DOCTYPE html>
-<html lang="vi">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>${escapeHtml(seo.title)}</title>
-    <meta name="description" content="${escapeHtml(seo.description)}" />
-    <meta name="robots" content="${escapeHtml(seo.robots)}" />
-    <link rel="canonical" href="${escapeHtml(seo.canonical)}" />
-    <meta property="og:locale" content="vi_VN" />
-    <meta property="og:type" content="${escapeHtml(seo.ogType)}" />
-    <meta property="og:site_name" content="Minh Khai BVTV" />
-    <meta property="og:title" content="${escapeHtml(seo.title)}" />
-    <meta property="og:description" content="${escapeHtml(seo.description)}" />
-    <meta property="og:url" content="${escapeHtml(seo.canonical)}" />
-    <meta property="og:image" content="${escapeHtml(seo.ogImage)}" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="${escapeHtml(seo.title)}" />
-    <meta name="twitter:description" content="${escapeHtml(seo.description)}" />
-    <meta name="twitter:image" content="${escapeHtml(seo.ogImage)}" />
-    <meta name="theme-color" content="#14452F" />
-    <link rel="icon" type="image/svg+xml" href="/assets/images/fallback-product.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/public/css/app.css" />
-    <script type="application/ld+json">${safeJsonLd}</script>
-  </head>
-  <body>
-    <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
-    <div id="mk-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-    <div id="mk-header-root"></div>
-    <main id="main-content" class="site-main" tabindex="-1">
-      <div class="container py-12"><p class="text-muted">Đang tải dữ liệu Minh Khai BVTV...</p></div>
-    </main>
-    <div id="mk-compare-bar-root"></div>
-    <div id="mk-footer-root"></div>
-    <div id="mk-modal-root"></div>
-    <div id="mk-toast-container" class="toast-stack" aria-live="polite"></div>
-
-    <script src="/public/vendor/lucide.min.js" defer></script>
-    <script src="/public/js/core.js" defer></script>
-    <script src="/public/js/components.js" defer></script>
-    <script src="/public/js/views/home.js" defer></script>
-    <script src="/public/js/views/catalog.js" defer></script>
-    <script src="/public/js/views/product.js" defer></script>
-    <script src="/public/js/views/cart.js" defer></script>
-    <script src="/public/js/views/orders-quotes.js" defer></script>
-    <script src="/public/js/views/articles.js" defer></script>
-    <script src="/public/js/views/about.js" defer></script>
-    <script src="/public/js/views/admin.js" defer></script>
-    <script src="/public/js/app.js" defer></script>
-  </body>
-</html>`;
-}
-
-module.exports = { router, resolvePageSeo, renderHtmlShell };
+module.exports = { router, resolvePageSeo };

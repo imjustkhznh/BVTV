@@ -12,10 +12,14 @@ const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 const publicRoutes = require('./routes/public');
 const authRoutes = require('./routes/auth');
 const adminRoutes = require('./routes/admin');
-const { router: seoRoutes, resolvePageSeo, renderHtmlShell } = require('./routes/seo');
+const webRoutes = require('./routes/webRoutes');
+const adminPageRoutes = require('./routes/adminRoutes');
+const { router: seoRoutes } = require('./routes/seo');
 
 function createApp() {
   const app = express();
+  app.set('view engine', 'ejs');
+  app.set('views', path.join(__dirname, 'views'));
   app.disable('x-powered-by');
   if (config.isProd) {
     app.set('trust proxy', 1);
@@ -105,30 +109,8 @@ function createApp() {
   app.use('/api/admin', adminRoutes);
   app.use('/api', publicRoutes);
 
-  // Clean SPA routes with dynamic SSR SEO metadata injection
-  const spaRoutePatterns = [
-    '/',
-    '/san-pham',
-    '/san-pham/:slug',
-    '/gio-hang',
-    '/tra-cuu-don-hang',
-    '/bao-gia-si',
-    '/cam-nang',
-    '/cam-nang/:slug',
-    '/gioi-thieu-dai-ly',
-    '/admin',
-    '/admin/*',
-  ];
-
-  app.get(spaRoutePatterns, async (req, res, next) => {
-    try {
-      const seo = await resolvePageSeo(req.path);
-      const html = renderHtmlShell(seo);
-      res.status(200).type('text/html; charset=utf-8').send(html);
-    } catch (err) {
-      next(err);
-    }
-  });
+  app.use(webRoutes);
+  app.use(adminPageRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

@@ -131,10 +131,15 @@ window.MKApp.views.product = async function renderProductDetail(mainEl, route) {
                     <i data-lucide="shopping-cart" style="width:17px;height:17px;" aria-hidden="true"></i>
                     <span>Thêm vào giỏ hàng</span>
                   </button>
+                  <button type="button" id="mk-pd-quick-order" class="btn btn-accent btn-lg">Mua nhanh</button>
                   <a id="mk-pd-quote-link" href="/bao-gia-si?product=${encodeURIComponent(p.id)}" class="btn btn-accent btn-lg">
                     Gửi yêu cầu báo giá sỉ
                   </a>
                 </div>
+                <p class="callout callout-warning mt-3 text-sm">
+                  Giá VND và liều dùng: <strong>Tạm tính / Tham khảo (chưa xác minh nhãn chính thức)</strong>.
+                  Đối chiếu nhãn đã đăng ký; đây không phải hướng dẫn sử dụng chính thức.
+                </p>
                 <p class="text-xs text-muted mt-3">
                   Đơn từ 2.000.000đ tự động giảm 3% · Từ 5.000.000đ giảm 6% · Từ 10.000.000đ giảm 10%.
                 </p>
@@ -272,12 +277,15 @@ window.MKApp.views.product = async function renderProductDetail(mainEl, route) {
     document.getElementById('mk-pd-pack').textContent = activeVariant.pack_size || activeVariant.label;
     const stockEl = document.getElementById('mk-pd-stock');
     const addBtn = document.getElementById('mk-pd-add-cart');
+    const quickOrderBtn = document.getElementById('mk-pd-quick-order');
     if (activeVariant.stock_qty > 0) {
       stockEl.innerHTML = `<span class="badge badge-success tabular">Còn ${activeVariant.stock_qty} trong kho</span>`;
       addBtn.disabled = false;
+      quickOrderBtn.disabled = false;
     } else {
       stockEl.innerHTML = `<span class="badge badge-danger">Tạm hết hàng</span>`;
       addBtn.disabled = true;
+      quickOrderBtn.disabled = true;
     }
     const qLink = document.getElementById('mk-pd-quote-link');
     if (qLink) {
@@ -304,8 +312,8 @@ window.MKApp.views.product = async function renderProductDetail(mainEl, route) {
     qtyInput.value = String(Math.min(max, (Number(qtyInput.value) || 1) + 1));
   });
 
-  document.getElementById('mk-pd-add-cart').addEventListener('click', () => {
-    if (!activeVariant) return;
+  const addSelectedToCart = () => {
+    if (!activeVariant || activeVariant.stock_qty <= 0) return;
     const qty = Math.max(1, Math.min(activeVariant.stock_qty || 1, Number(qtyInput.value) || 1));
     MK.cart.add(
       {
@@ -320,6 +328,11 @@ window.MKApp.views.product = async function renderProductDetail(mainEl, route) {
       },
       qty
     );
+  };
+  document.getElementById('mk-pd-add-cart').addEventListener('click', addSelectedToCart);
+  document.getElementById('mk-pd-quick-order').addEventListener('click', () => {
+    addSelectedToCart();
+    MK.navigate('/gio-hang');
   });
 
   const recalc = () => {

@@ -1,0 +1,26 @@
+<section class="section section-soft">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span>/</span><span class="current">Danh mục sản phẩm</span></nav>
+    <h1 class="section-title">Danh mục thuốc BVTV và phân bón lá</h1>
+    <p class="section-sub">Lọc theo cây trồng, dịch hại, rồi chọn nhóm thuốc hoặc hoạt chất.</p>
+    <form method="get" action="/san-pham" class="filter-box">
+      <div class="filter-steps">
+        <div class="field"><label for="filter-crop">1. Cây trồng</label><select class="select" id="filter-crop" name="crop"><option value="">Tất cả cây trồng</option><% filters.crops.forEach((item) => { %><option value="<%= item.slug %>" <%= selected.crop === item.slug ? 'selected' : '' %>><%= item.name %></option><% }) %></select></div>
+        <div class="field"><label for="filter-pest">2. Dịch hại / sâu bệnh</label><select class="select" id="filter-pest" name="pest"><option value="">Tất cả dịch hại</option><% filters.pests.forEach((item) => { %><option value="<%= item.slug %>" <%= selected.pest === item.slug ? 'selected' : '' %>><%= item.name %></option><% }) %></select></div>
+        <div class="field"><label for="filter-category">3. Nhóm thuốc</label><select class="select" id="filter-category" name="category"><option value="">Tất cả nhóm</option><% filters.categories.forEach((item) => { %><option value="<%= item.slug %>" <%= selected.category === item.slug ? 'selected' : '' %>><%= item.name %></option><% }) %></select></div>
+        <div class="field"><label for="filter-ingredient">3. Hoạt chất</label><select class="select" id="filter-ingredient" name="ingredient"><option value="">Tất cả hoạt chất</option><% (filters.active_ingredients || []).forEach((item) => { %><option value="<%= item %>" <%= selected.ingredient === item ? 'selected' : '' %>><%= item %></option><% }) %></select></div>
+      </div>
+      <div class="filter-toolbar">
+        <div class="field"><label for="filter-q">Tên thuốc, hoạt chất, SKU</label><input class="input" type="search" id="filter-q" name="q" value="<%= selected.q %>" /></div>
+        <button class="btn btn-primary" type="submit">Lọc sản phẩm</button>
+        <a class="btn btn-outline" href="/san-pham">Xóa bộ lọc</a>
+      </div>
+    </form>
+    <p class="text-sm text-muted mt-3">Đang hiển thị <strong class="tabular"><%= products.length %></strong> sản phẩm.</p>
+  </div>
+</section>
+<section class="section section-white section-no-border">
+  <div class="container"><div class="grid grid-4 grid-gap-lg">
+    <% products.forEach((product) => { %><%- include('../partials/product-card', { product }) %><% }) %>
+  </div></div>
+</section>

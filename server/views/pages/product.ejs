@@ -1,0 +1,49 @@
+<section class="section section-soft">
+  <div class="container">
+    <nav class="breadcrumb"><a href="/">Trang chủ</a><span>/</span><a href="/san-pham">Sản phẩm</a><span>/</span><span class="current"><%= product.name %></span></nav>
+    <div class="detail-grid">
+      <div class="detail-gallery"><div class="detail-img-box"><img src="<%= product.image_url || '/assets/images/fallback-product.svg' %>" alt="<%= product.name %>" width="420" height="420" /></div></div>
+      <div>
+        <span class="badge badge-neutral"><%= product.category_name %></span>
+        <h1 class="mt-2"><%= product.name %></h1>
+        <p class="text-muted mt-2"><%= product.summary %></p>
+        <div class="spec-grid mt-4">
+          <div class="spec-cell"><div class="spec-label">Hoạt chất</div><div class="spec-value"><%= product.active_ingredient %></div></div>
+          <div class="spec-cell"><div class="spec-label">Dạng thuốc</div><div class="spec-value"><%= product.formulation %></div></div>
+          <div class="spec-cell"><div class="spec-label">Nhóm / cơ chế</div><div class="spec-value"><%= product.action_group || product.mode_of_action %></div></div>
+          <div class="spec-cell"><div class="spec-label">Tồn kho</div><div class="spec-value tabular"><%= product.total_stock %></div></div>
+        </div>
+        <div class="callout callout-warning mt-4"><strong>Giá VND và liều dùng: Tạm tính / Tham khảo (chưa xác minh nhãn chính thức).</strong><p class="mt-1">Không sử dụng nội dung này thay cho nhãn thuốc đã đăng ký hoặc hướng dẫn của cán bộ chuyên môn. Đọc nhãn chính thức và xác nhận thông tin trước khi sử dụng.</p></div>
+        <div class="panel mt-4"><h2 class="text-lg">Quy cách và giá tham khảo</h2>
+          <% product.variants.forEach((variant) => { %><div class="flex items-center justify-between gap-3 mt-2"><span><%= variant.label %> · <%= variant.pack_size %></span><strong class="tabular"><%= Number(variant.price).toLocaleString('vi-VN') %> ₫</strong></div><% }) %>
+        </div>
+        <a class="btn btn-primary mt-4" href="/gio-hang">Mở giỏ hàng</a>
+        <a class="btn btn-outline mt-4" href="/bao-gia-si?product=<%= product.id %>">Yêu cầu báo giá đại lý</a>
+        <details class="panel mt-4">
+          <summary class="font-semibold">Đặt hàng nhanh</summary>
+          <form method="post" action="/dat-hang-nhanh" class="flex flex-col gap-3 mt-4">
+            <label class="field">Quy cách
+              <select class="select" name="variant_id" required><% product.variants.forEach((variant) => { %><option value="<%= variant.id %>"><%= variant.label %> — <%= Number(variant.price).toLocaleString('vi-VN') %> ₫ (còn <%= variant.stock_qty %>)</option><% }) %></select>
+            </label>
+            <label class="field">Số lượng<input class="input tabular" type="number" name="quantity" min="1" max="500" value="1" required /></label>
+            <label class="field">Họ tên người nhận<input class="input" name="customer_name" minlength="2" required /></label>
+            <label class="field">Số điện thoại<input class="input tabular" name="phone" type="tel" required /></label>
+            <label class="field">Tỉnh / thành phố<input class="input" name="province" required /></label>
+            <label class="field">Địa chỉ giao hàng<textarea class="textarea" name="address" minlength="6" required></textarea></label>
+            <button class="btn btn-primary" type="submit">Gửi đơn để xác nhận</button>
+          </form>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section section-white">
+  <div class="container">
+    <h2 class="section-title">Bảng liều dùng tham khảo</h2>
+    <div class="callout callout-warning mt-3"><strong>Tạm tính / Tham khảo (chưa xác minh nhãn chính thức)</strong><p>Không xem đây là hướng dẫn sử dụng chính thức. Đối chiếu nhãn đã đăng ký và tuân thủ hướng dẫn chuyên môn.</p></div>
+    <div class="table-wrap mt-4"><table class="data-table"><thead><tr><th>Cây trồng</th><th>Dịch hại</th><th>Liều / ha</th><th>Liều / bình 16L</th><th>Lượng nước</th><th>Thời điểm</th></tr></thead><tbody>
+      <% product.dosage_guides.forEach((guide) => { %><tr><td><%= guide.crop_label %></td><td><%= guide.pest_label %></td><td class="tabular"><%= guide.dosage_per_ha %></td><td class="tabular"><%= guide.dosage_per_16l %></td><td><%= guide.water_volume %></td><td><%= guide.timing %></td></tr><% }) %>
+    </tbody></table></div>
+    <p class="text-sm mt-3">Tồn kho đang hiển thị: <strong class="tabular"><%= product.total_stock %></strong> đơn vị.</p>
+  </div>
+</section>

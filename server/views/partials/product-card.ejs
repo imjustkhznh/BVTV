@@ -1,0 +1,14 @@
+<article class="product-card">
+  <a class="product-card-image" href="/san-pham/<%= encodeURIComponent(product.slug) %>">
+    <img src="<%= product.image_url || '/assets/images/fallback-product.svg' %>" alt="<%= product.name %>" width="240" height="240" loading="lazy" />
+  </a>
+  <div class="product-card-body">
+    <div class="badge badge-neutral"><%= product.category_name %></div>
+    <h2 class="product-card-title"><a href="/san-pham/<%= encodeURIComponent(product.slug) %>"><%= product.name %></a></h2>
+    <p class="text-sm text-muted"><%= product.active_ingredient %></p>
+    <p class="text-xs text-muted mt-2">Quy cách: <%= product.variants.map((variant) => variant.label).join(', ') %></p>
+    <div class="product-card-price tabular">Từ <%= Number(product.min_price || 0).toLocaleString('vi-VN') %> ₫</div>
+    <p class="text-xs text-muted">Tồn kho: <%= product.total_stock %></p>
+    <a class="btn btn-outline btn-sm mt-3" href="/san-pham/<%= encodeURIComponent(product.slug) %>">Xem thông tin</a>
+  </div>
+</article>

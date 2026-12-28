@@ -4,12 +4,11 @@ const express = require('express');
 const config = require('../config/env');
 const { getDb } = require('../db');
 const { COMPANY } = require('../db/seed-data');
-const { getFilterMetadata, listProducts, getProductBySlug, getProductsBySlugs } = require('../services/catalog');
-const { calculateOrderTotals, createOrder, lookupOrder } = require('../services/orders');
+const { getFilterMetadata, listProducts, getProductBySlug, getProductsBySlugs } = require('../models/Product');
+const { calculateOrderTotals, createOrder, lookupOrder } = require('../models/Order');
 const { logAudit } = require('../services/audit');
 const { formSubmitLimiter, lookupLimiter } = require('../middleware/rateLimit');
-const { generateCode } = require('../utils/crypto');
-const { normalizePhone } = require('../utils/text');
+const QuoteRequest = require('../models/QuoteRequest');
 const {
   createOrderSchema,
   orderPreviewSchema,
@@ -65,6 +64,7 @@ router.get('/products', async (req, res, next) => {
       category: String(req.query.category || '').trim(),
       crop: String(req.query.crop || '').trim(),
       pest: String(req.query.pest || '').trim(),
+      activeIngredient: String(req.query.ingredient || '').trim(),
       q: String(req.query.q || '').trim(),
       sort: String(req.query.sort || 'default').trim(),
       featured,
@@ -256,48 +256,18 @@ router.get('/orders/lookup', lookupLimiter, async (req, res, next) => {
 router.post('/wholesale-quotes', formSubmitLimiter, async (req, res, next) => {
   try {
     const parsed = createQuoteSchema.parse(req.body);
-    const db = getDb();
-    let productName = parsed.product_name || '';
-    if (parsed.product_id) {
-      const prod = await db.queryOne('SELECT name FROM products WHERE id = ?', [parsed.product_id]);
-      if (prod) productName = prod.name;
-    }
-    const quoteCode = generateCode('BG');
-    const normPhone = normalizePhone(parsed.phone);
-    const resInsert = await db.query(
-      `INSERT INTO wholesale_quotes (
-        quote_code, contact_name, phone, email, store_name, region,
-        product_id, product_name, variant_label, estimated_qty, notes, status, admin_note
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', '')`,
-      [
-        quoteCode,
-        parsed.contact_name,
-        normPhone,
-        parsed.email,
-        parsed.store_name,
-        parsed.region,
-        parsed.product_id || null,
-        productName,
-        parsed.variant_label,
-        parsed.estimated_qty,
-        parsed.notes,
-      ]
-    );
+    const quote = await QuoteRequest.create(parsed);
     await logAudit({
       req,
       user: { id: null, username: 'dealer' },
       action: 'CREATE_WHOLESALE_QUOTE',
       entityType: 'wholesale_quote',
-      entityId: quoteCode,
-      details: { region: parsed.region, product_name: productName },
+      entityId: quote.quote_code,
+      details: { region: parsed.region, product_name: quote.product_name },
     });
     return res.status(201).json({
       message: 'Đã ghi nhận yêu cầu báo giá sỉ! Bộ phận kinh doanh sẽ liên hệ trong vòng 2 giờ làm việc.',
-      quote: {
-        id: resInsert.insertId,
-        quote_code: quoteCode,
-        status: 'new',
-      },
+      quote: { id: quote.id, quote_code: quote.quote_code, status: quote.status },
     });
   } catch (err) {
     return next(err);

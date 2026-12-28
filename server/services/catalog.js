@@ -25,6 +25,34 @@ async function getFilterMetadata({ cropSlug = '', pestSlug = '', categorySlug = 
      ORDER BY cr.sort_order ASC, cr.id ASC`
   );
 
+  const ingredientConditions = ['p.is_active = 1'];
+  const ingredientParams = [];
+  if (cropSlug) {
+    ingredientConditions.push(
+      'EXISTS (SELECT 1 FROM product_crops pc JOIN crops cr ON cr.id = pc.crop_id WHERE pc.product_id = p.id AND cr.slug = ?)'
+    );
+    ingredientParams.push(cropSlug);
+  }
+  if (pestSlug) {
+    ingredientConditions.push(
+      'EXISTS (SELECT 1 FROM product_pests pp JOIN pests pe ON pe.id = pp.pest_id WHERE pp.product_id = p.id AND pe.slug = ?)'
+    );
+    ingredientParams.push(pestSlug);
+  }
+  if (categorySlug) {
+    ingredientConditions.push(
+      'EXISTS (SELECT 1 FROM categories c WHERE c.id = p.category_id AND c.slug = ?)'
+    );
+    ingredientParams.push(categorySlug);
+  }
+  const activeIngredients = await db.query(
+    `SELECT DISTINCT p.active_ingredient
+     FROM products p
+     WHERE ${ingredientConditions.join(' AND ')}
+     ORDER BY p.active_ingredient ASC`,
+    ingredientParams
+  );
+
   let pests;
   if (cropSlug) {
     pests = await db.query(
@@ -86,6 +114,7 @@ async function getFilterMetadata({ cropSlug = '', pestSlug = '', categorySlug = 
     categories: categories.map((c) => ({ ...c, product_count: Number(c.product_count || 0), filtered_count: Number(c.filtered_count || 0) })),
     crops: crops.map((c) => ({ ...c, product_count: Number(c.product_count || 0) })),
     pests: pests.map((p) => ({ ...p, product_count: Number(p.product_count || 0) })),
+    active_ingredients: activeIngredients.map((row) => row.active_ingredient),
     selected: { crop: cropSlug, pest: pestSlug, category: categorySlug },
   };
 }
@@ -203,6 +232,7 @@ async function listProducts({
   pest = '',
   q = '',
   sort = 'default',
+  activeIngredient = '',
   featured = null,
   page = 1,
   limit = 12,
@@ -216,6 +246,10 @@ async function listProducts({
   if (category && category !== 'all') {
     conds.push('c.slug = ?');
     params.push(category);
+  }
+  if (activeIngredient) {
+    conds.push('LOWER(p.active_ingredient) LIKE LOWER(?)');
+    params.push(`%${activeIngredient}%`);
   }
   if (crop && crop !== 'all') {
     conds.push('EXISTS (SELECT 1 FROM product_crops pc JOIN crops cr ON cr.id = pc.crop_id WHERE pc.product_id = p.id AND cr.slug = ?)');

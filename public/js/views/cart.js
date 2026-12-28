@@ -51,6 +51,9 @@ window.MKApp.views.cart = async function renderCart(mainEl) {
         <div class="container">
           <nav class="breadcrumb" style="margin-bottom:4px;"><a href="/">Trang chủ</a><span>/</span><span class="current">Giỏ hàng &amp; Đặt hàng</span></nav>
           <h1 style="font-size:clamp(24px,3vw,30px);">Giỏ hàng &amp; xác nhận đơn hàng</h1>
+          <div class="callout callout-warning mt-3">
+            <strong>Giá VND là tạm tính.</strong> Giá và liều dùng BVTV chỉ mang tính tham khảo, chưa xác minh nhãn chính thức; nhân viên sẽ xác nhận giá trước khi chốt đơn.
+          </div>
         </div>
       </section>
 
@@ -100,6 +103,7 @@ window.MKApp.views.cart = async function renderCart(mainEl) {
                   <span>Chiết khấu ${preview.discountRate > 0 ? `(${preview.discountRate}% — ${escapeHtml(preview.discountLabel)})` : ''}:</span>
                   <strong class="${preview.discountAmount > 0 ? 'text-success' : ''}">${preview.discountAmount > 0 ? `-${escapeHtml(formatVnd(preview.discountAmount))}` : '0đ'}</strong>
                 </div>
+                <p class="text-xs text-muted mt-3">Mọi giá niêm yết trên website là tạm tính; vui lòng chờ nhân viên xác nhận trước khi thanh toán.</p>
                 <div class="flex justify-between mt-1 tabular">
                   <span>Phí vận chuyển:</span>
                   <strong>${preview.shippingFee === 0 ? 'Miễn phí' : escapeHtml(formatVnd(preview.shippingFee))}</strong>

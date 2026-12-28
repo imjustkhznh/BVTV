@@ -1,0 +1,29 @@
+<section class="section section-white">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <p class="hero-eyebrow"><%= company.fullName %></p>
+        <h1 class="hero-title">Thuốc BVTV và vật tư nông nghiệp cho mùa vụ</h1>
+        <p class="hero-lead">Tra cứu sản phẩm theo cây trồng, dịch hại, nhóm thuốc hoặc hoạt chất. Giá VND và thông tin kỹ thuật được trình bày rõ ràng để tiện đối chiếu.</p>
+        <a class="btn btn-primary btn-lg" href="/san-pham">Xem danh mục <span class="tabular">(<%= products.length %>)</span></a>
+        <a class="btn btn-outline btn-lg" href="/bao-gia-si">Yêu cầu báo giá đại lý</a>
+      </div>
+      <div class="hero-visual-card">
+        <img src="/assets/images/hero-rice.jpg" alt="Ruộng lúa xanh khỏe tại Việt Nam" class="hero-photo" width="720" height="405" />
+        <div class="hero-spotlight-body"><span class="hero-stat-num tabular"><%= products.length %></span><span class="hero-stat-label">sản phẩm đang được giới thiệu</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section section-soft">
+  <div class="container">
+    <div class="category-strip mb-6">
+      <% categories.forEach((category) => { %><a class="category-cell" href="/san-pham?category=<%= encodeURIComponent(category.slug) %>"><h2><%= category.name %></h2><p class="text-xs text-muted mt-2"><%= category.description %></p></a><% }) %>
+    </div>
+    <p class="text-sm text-muted mb-4">Tra cứu theo cây trồng: <% crops.forEach((crop, index) => { %><a class="text-primary" href="/san-pham?crop=<%= encodeURIComponent(crop.slug) %>"><%= crop.name %></a><%= index < crops.length - 1 ? ', ' : '' %><% }) %></p>
+    <div class="section-head"><div><h2 class="section-title">Danh mục sản phẩm</h2><p class="section-sub">Hoạt chất, quy cách, giá và tồn kho được lấy từ dữ liệu hiện có.</p></div></div>
+    <div class="grid grid-4 grid-gap-lg">
+      <% products.forEach((product) => { %><%- include('../partials/product-card', { product }) %><% }) %>
+    </div>
+  </div>
+</section>
