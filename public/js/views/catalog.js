@@ -30,7 +30,7 @@ window.MKApp.views.catalog = async function renderCatalog(mainEl, route) {
         <div class="section-head" style="margin-bottom:18px;">
           <div>
             <h1 class="section-title" style="font-size:clamp(24px,3vw,32px);">Danh mục thuốc BVTV &amp; phân bón lá</h1>
-            <p class="section-sub">Lọc liên hoàn 3 bước: chọn cây trồng → chọn sâu bệnh/dịch hại phù hợp → chọn nhóm sản phẩm.</p>
+            <p class="section-sub">Lọc theo 4 tiêu chí: cây trồng, dịch hại, nhóm sản phẩm và hoạt chất.</p>
           </div>
           <div class="panel" style="padding:10px 14px;font-size:13.5px;font-weight:700;white-space:nowrap;">
             Kết quả: <span id="mk-cat-total" class="text-primary tabular">0</span> sản phẩm
@@ -52,7 +52,7 @@ window.MKApp.views.catalog = async function renderCatalog(mainEl, route) {
               <select id="mk-step-category" class="select"></select>
             </div>
             <div class="field">
-              <label for="mk-step-ingredient" class="step-label"><span class="step-num">3</span> Chọn hoạt chất</label>
+              <label for="mk-step-ingredient" class="step-label"><span class="step-num">4</span> Chọn hoạt chất</label>
               <select id="mk-step-ingredient" class="select"></select>
             </div>
           </div>

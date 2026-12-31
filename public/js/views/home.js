@@ -21,7 +21,7 @@ window.MKApp.views.home = async function renderHome(mainEl) {
   const totalProducts = categories.reduce((sum, c) => sum + Number(c.product_count || 0), 0);
 
   mainEl.innerHTML = `
-    <section class="section section-white">
+    <section class="section section-white home-hero">
       <div class="container">
         <div class="hero-grid">
           <div>
@@ -49,7 +49,7 @@ window.MKApp.views.home = async function renderHome(mainEl) {
             </div>
 
             <div class="flex flex-wrap gap-3 mt-6">
-              <a href="/san-pham" class="btn btn-primary btn-lg">Xem ${totalProducts} sản phẩm &amp; Bộ lọc 3 bước</a>
+              <a href="/san-pham" class="btn btn-primary btn-lg">Xem ${totalProducts} sản phẩm &amp; bộ lọc chi tiết</a>
               <a href="/bao-gia-si" class="btn btn-outline btn-lg">Yêu cầu báo giá sỉ đại lý</a>
             </div>
           </div>
@@ -57,15 +57,15 @@ window.MKApp.views.home = async function renderHome(mainEl) {
           <div class="hero-visual-card">
             <img src="/assets/images/hero-rice.jpg" alt="Ruộng lúa xanh khỏe giai đoạn làm đòng tại Việt Nam" class="hero-photo" width="720" height="405" />
             <div class="hero-spotlight-body">
-              <div>
+              <div class="hero-stat-item">
                 <div class="hero-stat-num tabular">${totalProducts}+</div>
                 <div class="hero-stat-label">Sản phẩm chính hãng</div>
               </div>
-              <div>
+              <div class="hero-stat-item">
                 <div class="hero-stat-num tabular">450+</div>
                 <div class="hero-stat-label">Đại lý VTNN liên kết</div>
               </div>
-              <div>
+              <div class="hero-stat-item">
                 <div class="hero-stat-num tabular">3 kho</div>
                 <div class="hero-stat-label">Hà Nội · Đắk Lắk · Cần Thơ</div>
               </div>
@@ -82,7 +82,7 @@ window.MKApp.views.home = async function renderHome(mainEl) {
             <h2 class="section-title">Danh mục theo nhóm tác dụng</h2>
             <p class="section-sub">Chọn nhanh nhóm thuốc hoặc cây trồng chủ lực để mở danh mục lọc chính xác theo dữ liệu kỹ thuật.</p>
           </div>
-          <a href="/san-pham" class="btn btn-outline btn-sm">Mở bộ lọc 3 bước đầy đủ</a>
+          <a href="/san-pham" class="btn btn-outline btn-sm">Mở bộ lọc chi tiết</a>
         </div>
 
         <div class="category-strip">

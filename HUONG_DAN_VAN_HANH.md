@@ -8,13 +8,13 @@ Tài liệu ngắn gọn dành cho quản trị viên không chuyên về lập 
 
 ### Cách A — Chạy ngay trên máy Windows (không cần cài thêm MySQL)
 Hệ thống đã cấu hình sẵn chế độ cơ sở dữ liệu tích hợp (`SQLite`) cùng toàn bộ dữ liệu mẫu:
-1. Mở thư mục `E:\minhkhai`.
-2. Nhấp đúp file **`start.bat`**.
-3. Chờ màn hình đen hiện dòng `Minh Khai BVTV listening at http://127.0.0.1:3000`.
-4. Mở trình duyệt:
+1. Mở Terminal tại thư mục `E:\minhkhai`.
+2. Nếu đây là lần đầu chạy, cài thư viện bằng `npm.cmd install`.
+3. Khởi động website bằng `npm.cmd start`.
+4. Chờ dòng `Minh Khai BVTV listening at http://127.0.0.1:3000`, rồi mở trình duyệt:
    - Trang bán hàng: `http://localhost:3000`
    - Trang quản trị: `http://localhost:3000/admin`
-5. Muốn tắt server: bấm `Ctrl + C` hoặc đóng cửa sổ `start.bat`.
+5. Muốn tắt server: bấm `Ctrl + C` trong Terminal.
 
 ### Cách B — Chạy với MySQL 8.0 (khuyến nghị khi đưa lên máy chủ thật / VPS)
 1. Cài đặt **MySQL 8.0** (hoặc XAMPP / Laragon / chạy bằng Docker với file `docker-compose.yml`: `docker compose up -d`).
@@ -67,17 +67,17 @@ Truy cập `/admin` và đăng nhập bằng tài khoản khởi tạo:
 ## 4. Cách sao lưu & khôi phục cơ sở dữ liệu
 
 ### Sao lưu (nên thực hiện mỗi ngày hoặc trước khi sửa lớn)
-- **Trên Windows:** Nhấp đúp file **`backup-db.bat`** (hoặc chạy `npm.cmd run db:backup`).
+- **Trên Windows:** Mở Terminal tại `E:\minhkhai` và chạy `npm.cmd run db:backup`.
 - File sao lưu sẽ được lưu tự động trong thư mục `E:\minhkhai\backups\`.
 
 ### Khôi phục khi gặp sự cố
 1. Tắt server đang chạy (`Ctrl + C`).
-2. Kéo thả file sao lưu trong `backups\` vào biểu tượng **`restore-db.bat`**, **hoặc** chạy lệnh:
+2. Tại Terminal trong `E:\minhkhai`, chạy lệnh:
    ```cmd
    npm.cmd run db:restore -- backups\ten-file-sao-luu.sqlite
    ```
    *(Với MySQL, chạy cùng lệnh trên với file `.sql` tương ứng.)*
-3. Bật lại server bằng **`start.bat`**.
+3. Bật lại server bằng `npm.cmd start`.
 
 ---
 

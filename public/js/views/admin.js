@@ -22,12 +22,23 @@ window.MKApp.views.admin = async function renderAdmin(mainEl) {
 
   function renderLogin() {
     mainEl.innerHTML = `
-      <section class="section section-soft section-no-border" style="padding:56px 0;">
-        <div class="container" style="max-width:440px;">
-          <div class="panel" style="border-top:4px solid var(--primary);">
-            <h1 style="font-size:24px;">Đăng nhập Quản trị</h1>
-            <p class="text-sm text-muted mt-1">Khu vực quản lý sản phẩm, giá, tồn kho, đơn hàng &amp; báo giá sỉ Minh Khai BVTV.</p>
-            <div id="mk-login-err" class="callout callout-danger hidden mt-4 text-sm"></div>
+      <section class="admin-login-page">
+        <div class="container admin-login-layout">
+          <div class="admin-login-story">
+            <a class="admin-login-brand" href="/" aria-label="Minh Khai BVTV, về cửa hàng">
+              <span class="admin-brand-mark">MK</span>
+              <span>Minh Khai <small>Bảo vệ thực vật</small></span>
+            </a>
+            <p class="admin-login-kicker">Không gian vận hành</p>
+            <h1>Đơn hàng, sản phẩm<br />và mùa vụ trong tầm tay.</h1>
+            <p class="admin-login-copy">Đăng nhập dành cho quản trị viên và nhân viên xử lý đơn hàng, tồn kho, báo giá và cẩm nang kỹ thuật.</p>
+            <a class="admin-return-link" href="/">← Trở về cửa hàng</a>
+          </div>
+          <div class="admin-login-card">
+            <p class="admin-login-kicker">Tài khoản nội bộ</p>
+            <h2>Đăng nhập</h2>
+            <p class="text-sm text-muted mt-1">Nhập thông tin tài khoản được cấp.</p>
+            <div id="mk-login-err" class="callout callout-danger hidden mt-4 text-sm" role="alert"></div>
             <form id="mk-login-form" class="flex flex-col gap-3 mt-4">
               <div class="field">
                 <label for="adm-user">Tên đăng nhập hoặc email</label>
@@ -37,7 +48,7 @@ window.MKApp.views.admin = async function renderAdmin(mainEl) {
                 <label for="adm-pass">Mật khẩu</label>
                 <input id="adm-pass" type="password" class="input" required autocomplete="current-password" placeholder="••••••••" />
               </div>
-              <button type="submit" id="mk-login-btn" class="btn btn-primary btn-lg btn-full mt-2">Đăng nhập hệ thống</button>
+              <button type="submit" id="mk-login-btn" class="btn btn-primary btn-lg btn-full mt-2">Vào khu vực làm việc</button>
             </form>
           </div>
         </div>
@@ -73,48 +84,63 @@ window.MKApp.views.admin = async function renderAdmin(mainEl) {
     metaCache = await MK.api('/api/admin/meta');
 
     mainEl.innerHTML = `
-      <section class="section section-soft" style="padding:20px 0;">
-        <div class="container">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h1 style="font-size:24px;">Bảng điều khiển Quản trị — Minh Khai BVTV</h1>
-              <p class="text-sm text-muted">Đăng nhập: <strong>${escapeHtml(currentUser.full_name)}</strong> (${escapeHtml(currentUser.username)} · ${escapeHtml(currentUser.role)})</p>
-            </div>
-            <div class="flex flex-wrap gap-2">
+      <div class="admin-portal">
+        <header class="admin-masthead">
+          <div class="container admin-masthead-inner">
+            <a class="admin-masthead-brand" href="/" aria-label="Minh Khai BVTV, về cửa hàng">
+              <span class="admin-brand-mark">MK</span>
+              <span>Minh Khai <small>Điều hành</small></span>
+            </a>
+            <div class="admin-masthead-user">
+              <div class="admin-user-copy">
+                <strong>${escapeHtml(currentUser.full_name)}</strong>
+                <span>${escapeHtml(currentUser.username)} · ${escapeHtml(currentUser.role)}</span>
+              </div>
               <button type="button" id="adm-change-pw-btn" class="btn btn-outline btn-sm">Đổi mật khẩu</button>
               <button type="button" id="adm-logout-btn" class="btn btn-danger btn-sm">Đăng xuất</button>
             </div>
           </div>
-
           ${
             currentUser.must_change_password
-              ? `<div class="callout callout-warning mt-4 text-sm">
-                  <strong>Cảnh báo bảo mật:</strong> Bạn đang sử dụng mật khẩu khởi tạo mặc định. Hãy bấm <strong>Đổi mật khẩu</strong> ngay để bảo vệ hệ thống.
-                </div>`
+              ? `<div class="container"><div class="callout callout-warning admin-password-warning text-sm">
+                  <strong>Cần đổi mật khẩu khởi tạo.</strong> Hãy cập nhật mật khẩu để bảo vệ tài khoản.
+                </div></div>`
               : ''
           }
-        </div>
-      </section>
+        </header>
 
-      <section class="section section-white section-no-border" style="padding:24px 0 56px;">
-        <div class="container">
-          <div class="admin-tabs" role="tablist">
-            <button type="button" class="admin-tab ${activeTab === 'dashboard' ? 'active' : ''}" data-tab="dashboard">Tổng quan</button>
-            <button type="button" class="admin-tab ${activeTab === 'products' ? 'active' : ''}" data-tab="products">Sản phẩm &amp; Tồn kho</button>
-            <button type="button" class="admin-tab ${activeTab === 'orders' ? 'active' : ''}" data-tab="orders">Đơn hàng</button>
-            <button type="button" class="admin-tab ${activeTab === 'quotes' ? 'active' : ''}" data-tab="quotes">Báo giá sỉ</button>
-            <button type="button" class="admin-tab ${activeTab === 'articles' ? 'active' : ''}" data-tab="articles">Cẩm nang</button>
-            <button type="button" class="admin-tab ${activeTab === 'audit' ? 'active' : ''}" data-tab="audit">Nhật ký hệ thống</button>
+        <section class="admin-console">
+          <div class="container admin-layout">
+            <aside class="admin-sidebar" aria-label="Khu vực làm việc">
+              <p class="admin-sidebar-heading">Vận hành</p>
+              <nav class="admin-tabs" role="tablist" aria-label="Điều hướng quản trị">
+                <button type="button" class="admin-tab ${activeTab === 'dashboard' ? 'active' : ''}" data-tab="dashboard" role="tab" aria-selected="${activeTab === 'dashboard'}" aria-controls="mk-admin-panel"><i data-lucide="layout-dashboard" aria-hidden="true"></i><span>Tổng quan</span></button>
+                <button type="button" class="admin-tab ${activeTab === 'products' ? 'active' : ''}" data-tab="products" role="tab" aria-selected="${activeTab === 'products'}" aria-controls="mk-admin-panel"><i data-lucide="sprout" aria-hidden="true"></i><span>Sản phẩm &amp; Tồn kho</span></button>
+                <button type="button" class="admin-tab ${activeTab === 'orders' ? 'active' : ''}" data-tab="orders" role="tab" aria-selected="${activeTab === 'orders'}" aria-controls="mk-admin-panel"><i data-lucide="clipboard-list" aria-hidden="true"></i><span>Đơn hàng</span></button>
+                <button type="button" class="admin-tab ${activeTab === 'quotes' ? 'active' : ''}" data-tab="quotes" role="tab" aria-selected="${activeTab === 'quotes'}" aria-controls="mk-admin-panel"><i data-lucide="messages-square" aria-hidden="true"></i><span>Báo giá sỉ</span></button>
+                <button type="button" class="admin-tab ${activeTab === 'articles' ? 'active' : ''}" data-tab="articles" role="tab" aria-selected="${activeTab === 'articles'}" aria-controls="mk-admin-panel"><i data-lucide="book-open-text" aria-hidden="true"></i><span>Cẩm nang</span></button>
+                <button type="button" class="admin-tab ${activeTab === 'audit' ? 'active' : ''}" data-tab="audit" role="tab" aria-selected="${activeTab === 'audit'}" aria-controls="mk-admin-panel"><i data-lucide="history" aria-hidden="true"></i><span>Nhật ký hệ thống</span></button>
+              </nav>
+              <div class="admin-sidebar-note">
+                <span class="admin-online-mark" aria-hidden="true"></span>
+                <span>Hệ thống vận hành</span>
+              </div>
+            </aside>
+            <div class="admin-workspace">
+              <div id="mk-admin-panel" class="admin-panel" role="tabpanel">Đang tải dữ liệu...</div>
+            </div>
           </div>
-          <div id="mk-admin-panel">Đang tải dữ liệu...</div>
-        </div>
-      </section>
+        </section>
+      </div>
     `;
 
     document.querySelectorAll('[data-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
         activeTab = btn.dataset.tab;
-        document.querySelectorAll('[data-tab]').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('[data-tab]').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-selected', String(b === btn));
+        });
         loadTab(activeTab);
       });
     });

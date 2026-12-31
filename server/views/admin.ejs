@@ -14,37 +14,66 @@
   <body>
     <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
     <div id="mk-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-    <div id="mk-header-root"><header class="site-header">
+    <header id="mk-header-root" class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="/admin"><span class="brand-mark">MK</span><span>Quản trị Minh Khai</span></a>
+        <a class="brand" href="/"><span class="brand-mark">MK</span><span>Minh Khai BVTV</span></a>
         <a class="btn btn-outline btn-sm" href="/">Về cửa hàng</a>
       </div>
-    </header></div>
+    </header>
     <main id="main-content" class="site-main" tabindex="-1">
       <% if (user) { %>
-        <section class="section section-soft">
-          <div class="container">
-            <h1>Quản trị vận hành</h1>
-            <p class="text-muted mt-2">Xin chào <strong><%= user.full_name %></strong> · Vai trò: <%= user.role %></p>
-            <div class="grid grid-4 mt-4">
-              <div class="panel"><div class="text-muted">Sản phẩm đang bán</div><strong class="hero-stat-num tabular"><%= dashboard.products %></strong></div>
-              <div class="panel"><div class="text-muted">Đơn chờ xác nhận</div><strong class="hero-stat-num tabular"><%= dashboard.pendingOrders %></strong></div>
-              <div class="panel"><div class="text-muted">Yêu cầu báo giá mới</div><strong class="hero-stat-num tabular"><%= dashboard.newQuotes %></strong></div>
-              <div class="panel"><div class="text-muted">Quy cách tồn thấp</div><strong class="hero-stat-num tabular"><%= dashboard.lowStock.length %></strong></div>
+        <div class="admin-portal">
+          <header class="admin-masthead">
+            <div class="container admin-masthead-inner">
+              <a class="admin-masthead-brand" href="/">
+                <span class="admin-brand-mark">MK</span>
+                <span>Minh Khai <small>Điều hành</small></span>
+              </a>
+              <div class="admin-masthead-user">
+                <div class="admin-user-copy">
+                  <strong><%= user.full_name %></strong>
+                  <span><%= user.username %> · <%= user.role %></span>
+                </div>
+                <a class="btn btn-outline btn-sm" href="/">Về cửa hàng</a>
+              </div>
             </div>
-            <p class="mt-4"><a class="btn btn-primary" href="/admin">Mở bảng điều khiển</a></p>
-          </div>
-        </section>
+          </header>
+          <section class="admin-console">
+            <div class="container">
+              <h1>Quản trị vận hành</h1>
+              <p class="text-muted mt-2">Tổng quan sản phẩm, đơn hàng, báo giá và tồn kho.</p>
+              <div class="grid grid-4 mt-4">
+                <div class="kpi-card"><div class="text-muted">Sản phẩm đang bán</div><strong class="hero-stat-num tabular"><%= dashboard.products %></strong></div>
+                <div class="kpi-card amber"><div class="text-muted">Đơn chờ xác nhận</div><strong class="hero-stat-num tabular"><%= dashboard.pendingOrders %></strong></div>
+                <div class="kpi-card"><div class="text-muted">Báo giá mới</div><strong class="hero-stat-num tabular"><%= dashboard.newQuotes %></strong></div>
+                <div class="kpi-card amber"><div class="text-muted">Quy cách tồn thấp</div><strong class="hero-stat-num tabular"><%= dashboard.lowStock.length %></strong></div>
+              </div>
+              <p class="mt-4"><a class="btn btn-primary" href="/admin">Mở khu vực làm việc</a></p>
+            </div>
+          </section>
+        </div>
       <% } else { %>
-        <section class="section section-soft">
-          <div class="container" style="max-width:640px;">
-            <h1>Đăng nhập quản trị</h1>
-            <p class="text-muted mt-2">Khu vực dành cho nhân viên được cấp quyền. Đăng nhập để quản lý sản phẩm, tồn kho, đơn hàng và báo giá.</p>
-            <div id="mk-admin-login-root" class="panel mt-4">Đang mở biểu mẫu đăng nhập...</div>
+        <section class="admin-login-page">
+          <div class="container admin-login-layout">
+            <div class="admin-login-story">
+              <a class="admin-login-brand" href="/">
+                <span class="admin-brand-mark">MK</span>
+                <span>Minh Khai <small>Bảo vệ thực vật</small></span>
+              </a>
+              <p class="admin-login-kicker">Không gian vận hành</p>
+              <h1>Đơn hàng, sản phẩm<br />và mùa vụ trong tầm tay.</h1>
+              <p class="admin-login-copy">Dành cho quản trị viên và nhân viên xử lý đơn hàng, tồn kho, báo giá và cẩm nang kỹ thuật.</p>
+              <a class="admin-return-link" href="/">Trở về cửa hàng</a>
+            </div>
+            <div class="admin-login-card">
+              <p class="admin-login-kicker">Tài khoản nội bộ</p>
+              <h2>Đăng nhập</h2>
+              <p class="text-sm text-muted mt-1">Biểu mẫu đăng nhập đang được tải.</p>
+              <div id="mk-admin-login-root" class="panel mt-4">Đang mở biểu mẫu đăng nhập...</div>
+            </div>
           </div>
         </section>
       <% } %>
-      <div id="mk-admin-app-root"></div>
     </main>
     <div id="mk-footer-root"></div>
     <div id="mk-modal-root"></div>

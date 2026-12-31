@@ -1,14 +1,67 @@
+<%
+const current = currentPath || '';
+const isHome = current === '/';
+const isCatalog = current.startsWith('/san-pham');
+const isArticles = current.startsWith('/cam-nang');
+const isQuote = current === '/bao-gia-si';
+const isLookup = current === '/tra-cuu-don-hang';
+const isAbout = current === '/gioi-thieu-dai-ly';
+%>
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span><%= company.fullName %> · MST: <strong class="tabular"><%= company.taxCode %></strong></span>
+    <div class="flex items-center gap-3 tabular">
+      <a href="tel:<%= company.hotlineRaw %>" class="font-semibold">Hotline: <%= company.hotline %></a>
+      <a href="/admin">Quản trị</a>
+    </div>
+  </div>
+</div>
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/" aria-label="Bảo Vệ Thực Vật Minh Khai, trang chủ">
-      <span class="brand-mark">MK</span>
-      <span>Bảo Vệ Thực Vật Minh Khai</span>
+    <a href="/" class="brand-link" aria-label="Trang chủ Minh Khai BVTV">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="5" fill="#14452F"/>
+        <path d="M11 28C11 18 19 10 30 10C30 21 22 28 11 28Z" fill="#2F6F4E"/>
+        <path d="M12 28C16 23 21 18 28 13" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="27" cy="27" r="3" fill="#D97706"/>
+      </svg>
+      <span>
+        <span class="brand-title">Minh Khai BVTV</span>
+        <span class="brand-sub">baovethucvatminhkhai.com</span>
+      </span>
     </a>
-    <nav class="main-nav" aria-label="Điều hướng chính">
-      <a href="/san-pham">Sản phẩm</a>
-      <a href="/bao-gia-si">Báo giá đại lý</a>
-      <a href="/gioi-thieu-dai-ly">Giới thiệu</a>
-      <a href="/gio-hang">Giỏ hàng <span id="mk-header-cart-count" class="badge badge-neutral">0</span></a>
+
+    <nav class="nav-desktop" aria-label="Điều hướng chính">
+      <a href="/" class="nav-link <%= isHome ? 'active' : '' %>" <%= isHome ? 'aria-current="page"' : '' %>>Trang chủ</a>
+      <a href="/san-pham" class="nav-link <%= isCatalog ? 'active' : '' %>" <%= isCatalog ? 'aria-current="page"' : '' %>>Sản phẩm</a>
+      <a href="/cam-nang" class="nav-link <%= isArticles ? 'active' : '' %>" <%= isArticles ? 'aria-current="page"' : '' %>>Cẩm nang</a>
+      <a href="/bao-gia-si" class="nav-link <%= isQuote ? 'active' : '' %>" <%= isQuote ? 'aria-current="page"' : '' %>>Báo giá sỉ</a>
+      <a href="/tra-cuu-don-hang" class="nav-link <%= isLookup ? 'active' : '' %>" <%= isLookup ? 'aria-current="page"' : '' %>>Tra cứu đơn</a>
+      <a href="/gioi-thieu-dai-ly" class="nav-link <%= isAbout ? 'active' : '' %>" <%= isAbout ? 'aria-current="page"' : '' %>>Giới thiệu</a>
     </nav>
+
+    <div class="header-actions">
+      <a href="/bao-gia-si" class="btn btn-accent btn-sm header-quote-cta">Báo giá sỉ</a>
+      <a href="/gio-hang" class="cart-btn" aria-label="Mở giỏ hàng">
+        <span class="hide-mobile">Giỏ hàng</span>
+        <span id="mk-header-cart-count" class="cart-count tabular">0</span>
+      </a>
+      <details class="mobile-nav-fallback">
+        <summary class="mobile-menu-btn" aria-label="Mở menu điều hướng">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </summary>
+        <nav class="mobile-drawer-links" aria-label="Điều hướng di động">
+          <a href="/" class="<%= isHome ? 'active' : '' %>">Trang chủ</a>
+          <a href="/san-pham" class="<%= isCatalog ? 'active' : '' %>">Sản phẩm</a>
+          <a href="/cam-nang" class="<%= isArticles ? 'active' : '' %>">Cẩm nang</a>
+          <a href="/bao-gia-si" class="<%= isQuote ? 'active' : '' %>">Báo giá sỉ</a>
+          <a href="/tra-cuu-don-hang" class="<%= isLookup ? 'active' : '' %>">Tra cứu đơn hàng</a>
+          <a href="/gioi-thieu-dai-ly" class="<%= isAbout ? 'active' : '' %>">Giới thiệu</a>
+          <a href="/admin">Quản trị hệ thống</a>
+        </nav>
+      </details>
+    </div>
   </div>
 </header>

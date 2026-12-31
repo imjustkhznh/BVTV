@@ -98,7 +98,7 @@ async function resolvePageSeo(reqPath) {
     return {
       ...base,
       title: 'Danh mục thuốc BVTV & Phân bón lá — Minh Khai BVTV',
-      description: 'Lọc 3 bước theo cây trồng, sâu bệnh và nhóm sản phẩm. Giá bán VNĐ minh bạch, đủ quy cách chai/gói/thùng và bảng liều lượng chuẩn.',
+      description: 'Tra cứu theo 4 tiêu chí: cây trồng, dịch hại, nhóm sản phẩm và hoạt chất. Giá VNĐ và quy cách được hiển thị rõ ràng.',
     };
   }
   if (reqPath.startsWith('/san-pham/')) {

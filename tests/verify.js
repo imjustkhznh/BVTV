@@ -228,7 +228,15 @@ async function runTests() {
       assert.ok(rb.text.includes('Disallow: /admin'));
     });
 
-    await check('Storefront SSR renders all products, 3-step filters and BVTV disclaimers', async () => {
+    await check('Storefront and admin SSR use the refreshed MVC views', async () => {
+      const home = await httpRequest(baseUrl, '/');
+      assert.ok(home.text.includes('class="hero-stat-item"'));
+      const admin = await httpRequest(baseUrl, '/admin');
+      assert.ok(admin.text.includes('admin-login-layout'));
+      assert.ok(admin.text.includes('class="admin-login-card"'));
+    });
+
+    await check('Storefront SSR renders all products, four filter criteria and BVTV disclaimers', async () => {
       const home = await httpRequest(baseUrl, '/');
       assert.strictEqual((home.text.match(/class="product-card"/g) || []).length, 14);
 
@@ -236,7 +244,9 @@ async function runTests() {
       assert.strictEqual((catalog.text.match(/class="product-card"/g) || []).length, 14);
       assert.ok(catalog.text.includes('filter-crop'));
       assert.ok(catalog.text.includes('filter-pest'));
+      assert.ok(catalog.text.includes('filter-category'));
       assert.ok(catalog.text.includes('filter-ingredient'));
+      assert.ok(catalog.text.includes('step-num">4</span>Hoạt chất'));
 
       const detail = await httpRequest(baseUrl, '/san-pham/miktin-36ec');
       assert.ok(detail.text.includes('Tạm tính / Tham khảo (chưa xác minh nhãn chính thức)'));
@@ -285,8 +295,8 @@ async function runTests() {
       }
     });
 
-    // 4. 3-step filtering, Vietnamese accent-insensitive search, pagination, compare
-    await check('3-step filter, accent-insensitive search, pagination & quick compare work', async () => {
+    // 4. Filtering, Vietnamese accent-insensitive search, pagination, compare
+    await check('Catalog filtering, accent-insensitive search, pagination & quick compare work', async () => {
       const fLua = await httpRequest(baseUrl, '/api/filters?crop=lua');
       assert.strictEqual(fLua.status, 200);
       assert.ok(fLua.json.pests.some((p) => p.slug === 'ray-nau'));

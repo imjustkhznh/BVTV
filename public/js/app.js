@@ -37,9 +37,15 @@
     const footerRoot = document.getElementById('mk-footer-root');
     if (!headerRoot || !mainEl || !footerRoot) return;
 
-    headerRoot.innerHTML = MK.renderHeader(route.view);
-    MK.bindHeaderEvents();
-    footerRoot.innerHTML = MK.renderFooter();
+    if (route.view === 'admin') {
+      footerRoot.hidden = true;
+    } else {
+      headerRoot.hidden = false;
+      footerRoot.hidden = false;
+      headerRoot.innerHTML = MK.renderHeader(route.view);
+      MK.bindHeaderEvents();
+      footerRoot.innerHTML = MK.renderFooter();
+    }
     MK.renderCompareBar();
 
     const handler = (MK.views && MK.views[route.view]) || MK.views.home;
